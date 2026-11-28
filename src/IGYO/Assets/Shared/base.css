@@ -128,6 +128,16 @@
   .i .fill { fill: currentColor; stroke: none; }
   .i .dim { opacity: .42; }
   .i .i-alt { display: none; }   /* a kit's own drawing, in an icon that has one beside the usual drawing (see icons.js) */
+  .i .i-ura { display: none; }   /* the Ura kit's own drawing (Survival's gothic arrows and spiral) */
+
+  /* a tooltip the page draws itself (Shared\tips.js), for a look that asks for its own (--ui-tips: own) */
+  .t-tip {
+    position: fixed; z-index: 2147483000; max-width: 340px; padding: 5px 10px;
+    border: var(--bw) solid var(--c-line); border-radius: var(--r-s);
+    background: var(--c-surface); color: var(--c-ink); box-shadow: var(--shadow-2);
+    font: 12px/1.35 var(--f-ui); white-space: pre-line; pointer-events: none;
+  }
+  .t-tip[hidden] { display: none; }
 
   /* ----- text ----- */
   .t-title { font: 600 20px/1.2 var(--f-display); letter-spacing: -.01em; margin: 0; }

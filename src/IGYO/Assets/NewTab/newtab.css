@@ -35,6 +35,10 @@
     background: radial-gradient(120% 90% at 50% 40%, transparent 40%, rgba(0, 0, 0, .28)), linear-gradient(180deg, rgba(0, 0, 0, .08), rgba(0, 0, 0, .30));
   }
   .nt-deco { position: fixed; pointer-events: none; display: none; }
+  /* falling dust, where the look has it (newtab.js): specks the compositor moves, over the ground, under the rest */
+  #dust { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+  .nt-speck { position: absolute; top: 0; display: block; border-radius: 50%; background: var(--nt-speck, rgb(255 255 255 / .8)); will-change: transform; }
+  .nt-speck.lit { box-shadow: 0 0 4px 1px var(--nt-speck-glow, rgb(255 255 255 / .25)); }
 
   /* ----- centre column ----- */
 

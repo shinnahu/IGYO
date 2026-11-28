@@ -29,6 +29,7 @@ namespace IGYO
         public bool Rotate { get; set; }                                   // a different picture with every new tab
         public int ClockSize { get; set; } = 100;                          // the time's size, in percent of the look's own
         public int Blur { get; set; } = -1;                                // how out of focus the picture is, 0 to 100; -1: as the look has it
+        public bool Dust { get; set; } = true;                             // falling dust, where the look has it
     }
 
     // Serves the New Tab page at https://newtab.igyo/ from Assets\NewTab. Nothing goes to the network:
@@ -289,6 +290,7 @@ namespace IGYO
                 ["picture"] = data.Picture ?? "",
                 ["shown"] = shown,
                 ["rotate"] = data.Rotate,
+                ["dust"] = data.Dust,
             };
             return "window.IGYO_NEWTAB = " + Json.Write(config) + ";\n";
         }
@@ -314,6 +316,7 @@ namespace IGYO
             if (o.TryGetValue("blur", out var blur)) data.Blur = BlurFrom(blur);
             if (o.TryGetValue("showShortcuts", out var tiles) && tiles is bool showTiles) data.ShowShortcuts = showTiles;
             if (o.TryGetValue("rotate", out var rotate) && rotate is bool rotateOn) data.Rotate = rotateOn;
+            if (o.TryGetValue("dust", out var dust) && dust is bool dustOn) data.Dust = dustOn;
             if (o.TryGetValue("picture", out var picture) && picture is string chosen && (chosen.Length == 0 || data.Pictures.Contains(chosen)))
                 data.Picture = chosen;
             if (o.TryGetValue("shortcuts", out var list))

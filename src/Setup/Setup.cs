@@ -1,7 +1,10 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
+using System.Drawing.Text;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
@@ -71,7 +74,7 @@ namespace IGYOSetup
             ["Includes Microsoft's WebView2 engine. Installing means accepting Microsoft's licence terms for it."] = new[] { "Incluye el motor WebView2 de Microsoft. Al instalar aceptas los términos de licencia de Microsoft para ese motor.", "Microsoft の WebView2 エンジンが含まれます。インストールすると、そのライセンス条項に同意したことになります。" },
             ["Read the terms"] = new[] { "Leer los términos", "条項を読む" },
             ["Color"] = new[] { "Color", "カラー" },
-            ["Subculture"] = new[] { "Subcultura", "サブカル" },
+            ["Survival"] = new[] { "Supervivencia", "サバイバル" },
             ["Periwinkle"] = new[] { "Pervinca", "ペリウィンクル" },
             ["Acid"] = new[] { "Ácido", "アシッド" },
             ["Yellow"] = new[] { "Amarillo", "イエロー" },
@@ -89,6 +92,8 @@ namespace IGYOSetup
         static readonly int Column = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "es" ? 0
             : System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ja" ? 1 : -1;
 
+        public static bool Japanese => Column == 1;
+
         public static string T(string text, params object[] args)
         {
             string s = Column >= 0 && Table.TryGetValue(text, out var row) ? row[Column] : text;
@@ -101,7 +106,7 @@ namespace IGYOSetup
     {
         public bool Silent, Desktop = true, StartMenu = true, Launch = true;
         public string Color;   // the color picked in the window (#RRGGBB): the theme's accent and the profile's circle; null leaves them
-        public string Theme;   // with it, the theme it stands for ("subculture"): the browser starts in it, with its own accent
+        public string Theme;   // with it, the theme it stands for ("igyo-dark", "survival"): the browser starts in it, with its own accent
         public string Dir = DefaultDir, ShortcutDir, RegKey = InstallInfo.DefaultRegKey, EarlierRoot;
 
         public static string ProgramsRoot =>
@@ -112,7 +117,7 @@ namespace IGYOSetup
         // /S  /D=<folder>  /NOSHORTCUTS  /NOLAUNCH  (and, for testing: /SHORTCUTDIR=<folder>  /REGKEY=<name>,
         // /EARLIERROOT=<folder>: look for an install under the browser's earlier names there instead of in Programs, and
         // /COLOR=#RRGGBB: a silent install that carries a color, as if it had been picked in the window, and with it
-        // /THEME=subculture: the Subculture pick)
+        // /THEME=igyo-dark: the IGYO Dark pick)
         public static SetupOptions Parse(string[] args)
         {
             var o = new SetupOptions();
@@ -432,36 +437,37 @@ namespace IGYOSetup
     }
 
     // The setup window: the icon itself (the 異 seal, white on its black stamp) on dark slate, and a color to pick for
-    // whatever can be pressed: Subculture (white, as the icon's 異) until another is picked. The pick is also what the
-    // browser starts with: Subculture starts it in the Subculture theme, with that theme's own colors, and any other is
-    // the theme's accent; either is the color of the profile's circle. Three choices, one big button, smooth progress.
+    // whatever can be pressed: IGYO Dark (in its own Periwinkle) until another is picked. The pick is also what the
+    // browser starts with: a theme (IGYO Dark, Survival) starts it in that theme, with the theme's own colors, and any
+    // other is the theme's accent; either is the color of the profile's circle. Three choices, one big button, smooth
+    // progress. With Survival picked, the window takes Survival's own look, as its New Tab page looks.
     sealed class SetupForm : Form
     {
         static readonly Color Slate = Color.FromArgb(0x24, 0x26, 0x2C),   // the header
             Deep = Color.FromArgb(0x1C, 0x1E, 0x23),                       // the rest of the window
             Well = Color.FromArgb(0x15, 0x16, 0x1A),                       // the box with the folder in it
-            Bone = Color.FromArgb(0xEE, 0xEF, 0xEB),                       // text
+            Paper = Color.FromArgb(0xEE, 0xEF, 0xEB),                       // text
             Kanji = Color.White, Stamp = Color.FromArgb(0x0B, 0x0B, 0x0B),   // the icon: its 異, white on its black stamp
             Muted = Color.FromArgb(0x9A, 0xA1, 0xA9), Faint = Color.FromArgb(0x6C, 0x72, 0x7B),
-            Line = Color.FromArgb(0x34, 0x37, 0x3F), Off = Color.FromArgb(0x3A, 0x3D, 0x46), Bad = Color.FromArgb(0xFF, 0x8A, 0x80);
+            Line = Color.FromArgb(0x34, 0x37, 0x3F), SlateOff = Color.FromArgb(0x3A, 0x3D, 0x46);
 
-        // The icon as the program wears it by default (Assets\AppIcons\icons.json, "ink"; tools\make-app-icons.ps1): the
-        // 異 seal, 異 in white carved out of a black stamp (Kanji and Stamp above).
-
-        // What to pick from: Subculture first (the theme, in its own white: the buttons, the switches, the progress and
-        // the circle's color), then the colors round the color wheel and beige last. (The browser offers the same colors
-        // as accents, in the same order.) Subculture unless another is picked (his words, 27 Nov 2026: "My bad setup
-        // button should be white I think", and of the Subculture theme: "make it default"). A menu shows the picked one
-        // with its name; it opens a list of all.
-        const int ThemePick = 0;
-        const string PickedTheme = "subculture";
-        static readonly (string Name, Color Value)[] Swatches =
+        // What to pick from: IGYO Dark first (the theme, in its own accent, Periwinkle: the button, the switches, the
+        // progress and the circle's color; his words, 28 Nov 2026: "setup default selection shouldn't be Periwinkle?
+        // (The one that Igyo dark theme uses)"), Survival (the look that was Subculture, renamed; in its bone), then the colors round the color
+        // wheel and beige last. (The browser offers the same colors as accents, in the same order.) IGYO Dark unless
+        // another is picked (his words, 28 Nov 2026: "Do not make Survival the default theme, I think is too style
+        // specific for a normal user, Bring back the Igyo dark default setup theme"). A menu shows the picked one with its
+        // name; it opens a list of all.
+        const int SurvivalPick = 1;
+        static readonly (string Name, Color Value, string Theme)[] Swatches =
         {
-            ("Subculture", Hex(0xF2F2F2)),
-            ("Rose", Hex(0xE11D48)), ("Amber", Hex(0xD97706)), ("Yellow", Hex(0xFFD500)), ("Acid", Hex(0xC5F135)), ("Green", Hex(0x16A34A)), ("Teal", Hex(0x0D9488)),
-            ("Blue", Hex(0x2563EB)), ("Periwinkle", Hex(0x8AA4FF)), ("Violet", Hex(0x7C3AED)), ("Hot pink", Hex(0xFE58C9)), ("Sakura", Hex(0xFF99C5)), ("Beige", Hex(0xD9C6A2)),
+            ("IGYO Dark", Hex(0x8AA4FF), "igyo-dark"),
+            ("Survival", Hex(0xE8E1CA), "survival"),
+            ("Rose", Hex(0xE11D48), null), ("Amber", Hex(0xD97706), null), ("Yellow", Hex(0xFFD500), null), ("Acid", Hex(0xC5F135), null), ("Green", Hex(0x16A34A), null), ("Teal", Hex(0x0D9488), null),
+            ("Blue", Hex(0x2563EB), null), ("Periwinkle", Hex(0x8AA4FF), null), ("Violet", Hex(0x7C3AED), null), ("Hot pink", Hex(0xFE58C9), null), ("Sakura", Hex(0xFF99C5), null), ("Beige", Hex(0xD9C6A2), null),
         };
-        int picked = ThemePick, hoverSwatch = -1;
+        int picked = 0, hoverSwatch = -1;
+        bool SurvivalLook => picked == SurvivalPick;
         bool menuOpen;
         Rectangle menuBox;
         Color Accent => Swatches[picked].Value;                        // buttons, switches, progress
@@ -499,7 +505,7 @@ namespace IGYOSetup
         // Microsoft's licence terms for the engine that is inside the package (the WebView2 Runtime).
         const string EngineTerms = "https://developer.microsoft.com/microsoft-edge/api/eula/webview2";
         Rectangle installButton, browseLink, closeLink, termsLink;
-        bool hoverInstall, desktop = true, startMenu = true, launch = true, installing, finished;
+        bool hoverInstall, hoverBrowse, desktop = true, startMenu = true, launch = true, installing, finished;
         string status = "", error;
         float shown, target;   // progress 0..100, drawn smoothly
         Rectangle[] toggles = new Rectangle[3];
@@ -507,27 +513,27 @@ namespace IGYOSetup
         public SetupForm(SetupOptions o)
         {
             options = o;
-            // The window starts on Subculture, also over an install that had another color picked: left on it, the
-            // update brings the Subculture look (see ProfileStore.TakeSetupColor); the color picked then can be picked
-            // again.
+            // The window starts on IGYO Dark, also over an install that had another color picked: left on it, the
+            // update brings IGYO Dark (see ProfileStore.TakeSetupColor); the color picked then can be picked again.
             Text = Words.T("{0} Setup", InstallInfo.AppName);
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
             AutoScaleMode = AutoScaleMode.Dpi;
             AutoScaleDimensions = new SizeF(96F, 96F);
-            ClientSize = new Size(560, 580);
+            ClientSize = new Size(560, 600);
             KeyPreview = true;   // Esc closes the colors' list
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             StartPosition = FormStartPosition.CenterScreen;
             BackColor = Deep;
-            ForeColor = Bone;
+            ForeColor = Paper;
             Font = new Font("Segoe UI", 9.75f);
             DoubleBuffered = true;
             animation.Tick += (s, e) =>
             {
+                float before = shown;
                 shown += (target - shown) * 0.18f;
                 if (Math.Abs(target - shown) < 0.3f) shown = target;
-                Invalidate();
+                if (shown != before || installing) Invalidate();   // repainted only while something moves (or setup works)
             };
             animation.Start();
         }
@@ -537,21 +543,39 @@ namespace IGYOSetup
         [System.Runtime.InteropServices.DllImport("dwmapi.dll")]
         static extern int DwmSetWindowAttribute(IntPtr window, int attribute, ref int value, int size);
 
-        // The title bar goes dark like the window (Windows 10 2004 and later), and takes the logo's slate where
-        // Windows 11 lets it have a color of its own. Elsewhere it stays as Windows draws it.
+        // The title bar goes dark like the window (Windows 10 2004 and later), and takes the look's own color where
+        // Windows 11 lets it have one (the header's slate, or Survival's black). Elsewhere it stays as Windows draws it.
         protected override void OnHandleCreated(EventArgs e)
         {
             base.OnHandleCreated(e);
             try
             {
-                int on = 1, caption = Slate.R | Slate.G << 8 | Slate.B << 16;
+                int on = 1;
                 if (DwmSetWindowAttribute(Handle, 20, ref on, 4) != 0) DwmSetWindowAttribute(Handle, 19, ref on, 4);
+            }
+            catch { }
+            Caption();
+        }
+
+        void Caption()
+        {
+            try
+            {
+                var c = SurvivalLook ? Ground : Slate;
+                int caption = c.R | c.G << 8 | c.B << 16;
                 DwmSetWindowAttribute(Handle, 35, ref caption, 4);
             }
             catch { }
         }
 
+        // Two looks: the window's own (dark slate, the icon, the name) for IGYO Dark and the accents, and Survival's (as
+        // its New Tab page looks) while Survival is picked.
         protected override void OnPaint(PaintEventArgs e)
+        {
+            if (SurvivalLook) PaintSurvival(e); else PaintClassic(e);
+        }
+
+        void PaintClassic(PaintEventArgs e)
         {
             var g = e.Graphics;
             g.SmoothingMode = SmoothingMode.AntiAlias;
@@ -579,36 +603,36 @@ namespace IGYOSetup
                 g.FillPath(white, mark);
             int nameX = pad + S(94);
             using (var name = Wordmark.Shape(nameX, S(70), S(24)))   // the logo book's name: its baseline, and its capitals' height
-            using (var bone = new SolidBrush(Bone))
+            using (var bone = new SolidBrush(Paper))
                 g.FillPath(bone, name);
             TextRenderer.DrawText(g, Words.T(InstallInfo.Tagline), Font, new Point(nameX, S(86)), Muted, Slate);
 
             int y = header.Bottom + S(26);
             if (finished)
             {
-                using (var big = new Font("Segoe UI Semibold", 15f)) TextRenderer.DrawText(g, Words.T("{0} is ready", InstallInfo.AppName), big, new Point(pad, y), Bone, Deep);
+                using (var big = new Font("Segoe UI Semibold", 15f)) TextRenderer.DrawText(g, Words.T("{0} is ready", InstallInfo.AppName), big, new Point(pad, y), Paper, Deep);
                 TextRenderer.DrawText(g, Words.T("Find it on your desktop and in the Start menu."), Font, new Point(pad, y + S(36)), Muted, Deep);
-                DrawButton(g, Words.T("Open {0}", InstallInfo.AppName), true);
-                closeLink = DrawLink(g, Words.T("Close"), new Point(pad, installButton.Top + S(12)), Deep);
+                ClassicButton(g, Words.T("Open {0}", InstallInfo.AppName), true);
+                closeLink = ClassicLink(g, Words.T("Close"), new Point(pad, installButton.Top + S(12)), Deep);
                 return;
             }
 
-            using (var label = new Font("Segoe UI Semibold", 9.75f)) TextRenderer.DrawText(g, Words.T("Install location"), label, new Point(pad, y), Bone, Deep);
+            using (var label = new Font("Segoe UI Semibold", 9.75f)) TextRenderer.DrawText(g, Words.T("Install location"), label, new Point(pad, y), Paper, Deep);
             var box = new Rectangle(pad, y + S(24), w - pad * 2, S(38));
             using (var path = Rounded(box, S(8)))
             {
                 using (var fill = new SolidBrush(Well)) g.FillPath(fill, path);
                 using (var pen = new Pen(Line)) g.DrawPath(pen, path);
             }
-            TextRenderer.DrawText(g, options.Dir, Font, new Rectangle(box.X + S(12), box.Y, box.Width - S(100), box.Height), Bone, Well,
+            TextRenderer.DrawText(g, options.Dir, Font, new Rectangle(box.X + S(12), box.Y, box.Width - S(100), box.Height), Paper, Well,
                 TextFormatFlags.VerticalCenter | TextFormatFlags.PathEllipsis);
-            browseLink = installing ? Rectangle.Empty : DrawLink(g, Words.T("Change…"), new Point(box.Right - S(74), box.Y + S(10)), Well);
+            browseLink = installing ? Rectangle.Empty : ClassicLink(g, Words.T("Change…"), new Point(box.Right - S(74), box.Y + S(10)), Well);
 
             // The color: a menu with the picked one and its name; the buttons and switches take a pick at once.
             y = box.Bottom + S(18);
             Array.Clear(swatchRects, 0, swatchRects.Length);
-            using (var label = new Font("Segoe UI Semibold", 9.75f)) TextRenderer.DrawText(g, Words.T("Color"), label, new Point(pad, y), Bone, Deep);
-            DrawMenuBox(g, pad, y + S(26));
+            using (var label = new Font("Segoe UI Semibold", 9.75f)) TextRenderer.DrawText(g, Words.T("Color"), label, new Point(pad, y), Paper, Deep);
+            ClassicMenuBox(g, pad, y + S(26));
             y += S(80);
 
             var labels = new[] { Words.T("Desktop shortcut"), Words.T("Start menu shortcut"), Words.T("Open when it's done") };
@@ -618,8 +642,8 @@ namespace IGYOSetup
                 var r = new Rectangle(pad, y + i * S(34), S(40), S(22));
                 var labelWidth = TextRenderer.MeasureText(labels[i], Font).Width;
                 toggles[i] = new Rectangle(r.X, r.Y - S(4), S(50) + labelWidth + S(8), S(30));
-                DrawToggle(g, r, values[i]);
-                TextRenderer.DrawText(g, labels[i], Font, new Point(r.Right + S(10), r.Y + S(1)), values[i] ? Bone : Muted, Deep);
+                ClassicToggle(g, r, values[i]);
+                TextRenderer.DrawText(g, labels[i], Font, new Point(r.Right + S(10), r.Y + S(1)), values[i] ? Paper : Muted, Deep);
             }
             y += 3 * S(34) - S(32);
 
@@ -635,7 +659,7 @@ namespace IGYOSetup
             int said = installing || shown > 0 ? y + S(64) : y + S(46);   // under the progress bar; higher when there is none (a message after a failed run)
             TextRenderer.DrawText(g, error ?? status, Font, new Rectangle(pad, said, w - pad * 2, S(40)), error != null ? Bad : Muted, Deep,
                 TextFormatFlags.WordBreak);
-            DrawButton(g, installing ? Words.T("Installing…") : Words.T("Install"), !installing);
+            ClassicButton(g, installing ? Words.T("Installing…") : Words.T("Install"), !installing);
 
             // Beside the button: whose engine comes with it, and under which terms.
             using (var small = new Font("Segoe UI", 8.25f))
@@ -649,16 +673,16 @@ namespace IGYOSetup
                 TextRenderer.DrawText(g, noteText, small, note, Muted, Deep, TextFormatFlags.WordBreak | TextFormatFlags.Left | TextFormatFlags.Top);
                 var at = new Point(pad, note.Bottom + S(1));
                 var text = Words.T("Read the terms");
-                TextRenderer.DrawText(g, text, smallLink, at, Bone, Deep);
+                TextRenderer.DrawText(g, text, smallLink, at, Paper, Deep);
                 termsLink = new Rectangle(at, TextRenderer.MeasureText(text, smallLink));
             }
-            if (menuOpen && !installing) DrawMenuList(g);   // over everything else
+            if (menuOpen && !installing) ClassicMenuList(g);   // over everything else
         }
 
-        // ----- the color -----
+        // ----- the color, in the window's own look -----
 
         // The menu: a box with the picked color and its name; it opens a list of all of them.
-        void DrawMenuBox(Graphics g, int x0, int top)
+        void ClassicMenuBox(Graphics g, int x0, int top)
         {
             menuBox = new Rectangle(x0, top, S(230), S(36));
             var back = menuOpen ? Line : Well;
@@ -669,7 +693,7 @@ namespace IGYOSetup
             }
             var dotBox = new Rectangle(menuBox.X + S(12), menuBox.Y + (menuBox.Height - S(16)) / 2, S(16), S(16));
             using (var dot = AccentPaint(dotBox)) g.FillEllipse(dot, dotBox);
-            TextRenderer.DrawText(g, Words.T(Swatches[picked].Name), Font, new Rectangle(menuBox.X + S(38), menuBox.Y, menuBox.Width - S(70), menuBox.Height), Bone, back,
+            TextRenderer.DrawText(g, Words.T(Swatches[picked].Name), Font, new Rectangle(menuBox.X + S(38), menuBox.Y, menuBox.Width - S(70), menuBox.Height), Paper, back,
                 TextFormatFlags.VerticalCenter | TextFormatFlags.Left);
             int cx = menuBox.Right - S(18), cy = menuBox.Y + menuBox.Height / 2;
             using (var pen = new Pen(Muted, Math.Max(1.5f, S(2))) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round })
@@ -677,7 +701,7 @@ namespace IGYOSetup
                                           : new[] { new Point(cx - S(5), cy - S(2)), new Point(cx, cy + S(3)), new Point(cx + S(5), cy - S(2)) });
         }
 
-        void DrawMenuList(Graphics g)
+        void ClassicMenuList(Graphics g)
         {
             int cols = 3, rows = (Swatches.Length + cols - 1) / cols, itemW = S(134), itemH = S(32), inner = S(6);   // shallow enough to end above the button
             var list = new Rectangle(menuBox.X, menuBox.Bottom + S(6), inner * 2 + itemW * cols, inner * 2 + itemH * rows);
@@ -696,44 +720,382 @@ namespace IGYOSetup
                 var back = i == hoverSwatch ? Line : Well;
                 if (i == hoverSwatch) using (var path = Rounded(Rectangle.Inflate(r, -S(2), -S(2)), S(6))) using (var b = new SolidBrush(back)) g.FillPath(b, path);
                 var dot = new Rectangle(r.X + S(10), r.Y + (r.Height - S(14)) / 2, S(14), S(14));
-                if (i == picked) using (var ring = new Pen(Bone, Math.Max(1.5f, S(2)))) g.DrawEllipse(ring, Rectangle.Inflate(dot, S(3), S(3)));
+                if (i == picked) using (var ring = new Pen(Paper, Math.Max(1.5f, S(2)))) g.DrawEllipse(ring, Rectangle.Inflate(dot, S(3), S(3)));
                 using (var b = PaintFor(i, dot)) g.FillEllipse(b, dot);
-                TextRenderer.DrawText(g, Words.T(Swatches[i].Name), Font, new Rectangle(r.X + S(34), r.Y, r.Width - S(36), r.Height), i == picked ? Bone : Muted, back,
+                TextRenderer.DrawText(g, Words.T(Swatches[i].Name), Font, new Rectangle(r.X + S(34), r.Y, r.Width - S(36), r.Height), i == picked ? Paper : Muted, back,
                     TextFormatFlags.VerticalCenter | TextFormatFlags.Left);
             }
         }
 
         // In the picked color: under the pointer, it lights up; while setup works, it steps back.
-        void DrawButton(Graphics g, string text, bool enabled)
+        void ClassicButton(Graphics g, string text, bool enabled)
         {
             int w = S(170), h = S(44);
             installButton = new Rectangle(ClientSize.Width - S(36) - w, ClientSize.Height - S(28) - h, w, h);
-            var fill = !enabled ? Off : hoverInstall ? AccentLit : Accent;
+            var fill = !enabled ? SlateOff : hoverInstall ? AccentLit : Accent;
             using (var path = Rounded(installButton, S(10)))
-            using (var brush = enabled ? AccentPaint(installButton, hoverInstall) : new SolidBrush(Off))
+            using (var brush = enabled ? AccentPaint(installButton, hoverInstall) : new SolidBrush(SlateOff))
                 g.FillPath(brush, path);
             using (var font = new Font("Segoe UI", 10.5f, FontStyle.Bold))   // (bold: his word, 19 Nov 2026)
                 TextRenderer.DrawText(g, text, font, installButton, enabled ? AccentInk : Muted, fill, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
         }
 
-        Rectangle DrawLink(Graphics g, string text, Point at, Color back)
+        Rectangle ClassicLink(Graphics g, string text, Point at, Color back)
         {
             using (var font = new Font(Font, FontStyle.Underline))
             {
                 var size = TextRenderer.MeasureText(text, font);
-                TextRenderer.DrawText(g, text, font, at, Bone, back);
+                TextRenderer.DrawText(g, text, font, at, Paper, back);
                 return new Rectangle(at, size);
             }
         }
 
-        void DrawToggle(Graphics g, Rectangle r, bool on)
+        void ClassicToggle(Graphics g, Rectangle r, bool on)
         {
             using (var path = Rounded(r, r.Height / 2))
-            using (var brush = on ? AccentPaint(r) : new SolidBrush(Off))
+            using (var brush = on ? AccentPaint(r) : new SolidBrush(SlateOff))
                 g.FillPath(brush, path);
             int d = r.Height - S(6);
             var knob = new Rectangle(on ? r.Right - d - S(3) : r.X + S(3), r.Y + S(3), d, d);
             using (var brush = new SolidBrush(on ? AccentInk : Muted)) g.FillEllipse(brush, knob);
+        }
+
+        // ----- Survival's look -----
+
+        void PaintSurvival(PaintEventArgs e)
+        {
+            var g = e.Graphics;
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
+            int w = ClientSize.Width, pad = S(44);
+
+            // The ground, kept: New Tab's black with its dust on rings, and the name as New Tab's title card (Backdrop).
+            var ground = Backdrop();
+            g.DrawImage(ground, new Rectangle(0, 0, ground.Width, ground.Height));
+
+            int y = S(186);
+            using (var label = Serif.Of(14.25f))
+            using (var body = Serif.Of(12.75f))
+            using (var small = Serif.Of(10.5f))
+            {
+                if (finished)
+                {
+                    using (var big = Serif.Of(19.5f)) TextRenderer.DrawText(g, Words.T("{0} is ready", InstallInfo.AppName), big, new Point(pad, y), Bone);
+                    TextRenderer.DrawText(g, Words.T("Find it on your desktop and in the Start menu."), body, new Point(pad, y + S(44)), Quiet);
+                    DrawButton(g, Words.T("Open {0}", InstallInfo.AppName), true);
+                    closeLink = DrawLink(g, Words.T("Close"), new Point(pad, installButton.Top + S(13)), body);
+                    return;
+                }
+
+                // Where: a field in New Tab's frame, and Change… beside it, a button in the same frame.
+                TextRenderer.DrawText(g, Words.T("Install location"), label, new Point(pad, y), Bone);
+                int changeW = S(108);
+                var box = new Rectangle(pad, y + S(30), w - pad * 2 - changeW - S(10), S(40));
+                DrawFramed(g, box, Edge72, Inside, 1);
+                TextRenderer.DrawText(g, options.Dir, body, new Rectangle(box.X + S(16), box.Y, box.Width - S(28), box.Height), Bone,
+                    TextFormatFlags.VerticalCenter | TextFormatFlags.PathEllipsis);
+                if (installing) browseLink = Rectangle.Empty;
+                else
+                {
+                    browseLink = new Rectangle(box.Right + S(10), box.Y, changeW, box.Height);
+                    DrawFramed(g, browseLink, hoverBrowse ? Edge : Edge72, Inside, 2);
+                    TextRenderer.DrawText(g, Words.T("Change…"), body, browseLink, Bone, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+                }
+
+                // The color: a menu with the picked one and its name; the button, the switches and the progress take a
+                // pick at once.
+                y = box.Bottom + S(20);
+                Array.Clear(swatchRects, 0, swatchRects.Length);
+                TextRenderer.DrawText(g, Words.T("Color"), label, new Point(pad, y), Bone);
+                DrawMenuBox(g, pad, y + S(30), body);
+                y = menuBox.Bottom + S(18);
+
+                // Switches as New Tab's Customize draws them: a diamond, lit when on.
+                var labels = new[] { Words.T("Desktop shortcut"), Words.T("Start menu shortcut"), Words.T("Open when it's done") };
+                var values = new[] { desktop, startMenu, launch };
+                for (int i = 0; i < 3; i++)   // one per line, so long labels never collide
+                {
+                    var row = new Rectangle(pad, y + i * S(32), S(32), S(30));
+                    var labelWidth = TextRenderer.MeasureText(labels[i], body).Width;
+                    toggles[i] = new Rectangle(row.X, row.Y, S(34) + labelWidth + S(8), row.Height);
+                    DrawDiamond(g, new PointF(row.X + S(11), row.Y + row.Height / 2f), S(21), values[i] ? Bone : Quiet, values[i] ? LightOn : (Color?)null);
+                    TextRenderer.DrawText(g, labels[i], body, new Rectangle(row.X + S(32), row.Y, labelWidth + S(8), row.Height), values[i] ? Bone : Quiet,
+                        TextFormatFlags.VerticalCenter | TextFormatFlags.Left);
+                }
+                y += 3 * S(32) + S(10);
+
+                // Progress as New Tab's sliders: a hairline, lit up to where setup has got, a diamond there.
+                if (installing || shown > 0)
+                {
+                    float x0 = pad, x1 = w - pad, at = x0 + (x1 - x0) * shown / 100f, mid = y + S(8);
+                    using (var track = new Pen(Color.FromArgb(110, Quiet), 1f)) g.DrawLine(track, x0, mid, x1, mid);
+                    for (int i = 3; i >= 1; i--)
+                        using (var glow = new Pen(Color.FromArgb(i == 1 ? 120 : 36, ActionColor), i * S(2)) { StartCap = LineCap.Round, EndCap = LineCap.Round })
+                            g.DrawLine(glow, x0, mid, Math.Max(x0, at), mid);
+                    DrawDiamond(g, new PointF(at, mid), S(14), ActionColor, null, Ground);
+                }
+                int said = installing || shown > 0 ? y + S(22) : y;   // under the progress; higher when there is none (a message after a failed run)
+                TextRenderer.DrawText(g, error ?? status, body, new Rectangle(pad, said, w - pad * 2, S(44)), error != null ? Bad : Quiet,
+                    TextFormatFlags.WordBreak);
+                DrawButton(g, installing ? Words.T("Installing…") : Words.T("Install"), !installing);
+
+                // Beside the button: whose engine comes with it, and under which terms.
+                using (var smallLink = new Font(small, FontStyle.Underline))
+                {
+                    // as tall as its words need (three lines in Spanish), the link under it
+                    var noteText = Words.T("Includes Microsoft's WebView2 engine. Installing means accepting Microsoft's licence terms for it.");
+                    int noteWidth = installButton.Left - pad - S(18);
+                    var note = new Rectangle(pad, installButton.Top - S(4), noteWidth,
+                        TextRenderer.MeasureText(g, noteText, small, new Size(noteWidth, int.MaxValue), TextFormatFlags.WordBreak).Height);
+                    TextRenderer.DrawText(g, noteText, small, note, Quiet, TextFormatFlags.WordBreak | TextFormatFlags.Left | TextFormatFlags.Top);
+                    var at = new Point(pad, note.Bottom + S(1));
+                    var text = Words.T("Read the terms");
+                    TextRenderer.DrawText(g, text, smallLink, at, Bone);
+                    termsLink = new Rectangle(at, TextRenderer.MeasureText(text, smallLink));
+                }
+                if (menuOpen && !installing) DrawMenuList(g, body);   // over everything else
+            }
+        }
+
+        // His words, 28 Nov 2026: "Setups looks bad!!! It don't have same style as the New tab!", then "It should have
+        // same style and buttons and fonts", and, once Survival was no longer the default, "I really like current one how
+        // it looks so I don't want to erase it". So with Survival picked, setup is dressed as Survival's New Tab: its black with the dust lying on
+        // rings round the middle (the same picture, Assets\Shared\ura-dust.png); the name as New Tab's title card, spaced
+        // wide in its serif (Cormorant Garamond), softly lit a little red, over a hairline that glows warm, the tagline
+        // under it, and 異 alone above; bone letters in the same serif; fields and buttons in the same frame (heavy
+        // rounded brackets at the sides, thin worn lines at the top and bottom, on a plate, black inside), the button
+        // that acts filled with bone; switches as diamonds lit when on. With another color picked, that color takes the
+        // place of the bone button, the lit diamonds and the progress, as it always did.
+
+        static readonly Color Ground = Color.FromArgb(0x0B, 0x0B, 0x0B),     // New Tab's black
+            Bone = Color.FromArgb(0xE8, 0xE1, 0xCA),                          // its letters: Specimen's address bar figures
+            Quiet = Color.FromArgb(0x94, 0x90, 0x82),                         // quieter letters
+            Edge = Color.FromArgb(0xA5, 0xA4, 0x9F),                          // a frame in use (his "tone down a bit like A5A49F")
+            Edge72 = Color.FromArgb(184, 0xA5, 0xA4, 0x9F),                   // a frame at rest
+            Inside = Color.FromArgb(235, 0x05, 0x05, 0x05),                   // inside a frame: black
+            Plate = Color.FromArgb(15, 0xFF, 0xFF, 0xFF),                     // the plate a frame lies on
+            Orange = Color.FromArgb(0xE3, 0x5B, 0x22),                        // a diamond that is on
+            Glow = Color.FromArgb(0xF2, 0xA8, 0x8E),                          // the slightly red light round big words
+            Ember = Color.FromArgb(0xFF, 0x84, 0x60),                         // the hairline's warm glow
+            Off = Color.FromArgb(0x3A, 0x3A, 0x38), Bad = Color.FromArgb(0xFF, 0x8A, 0x80);
+
+        Color ActionColor => Bone;      // the button that acts, and the progress
+        Color LightOn => Orange;        // a switch that is on
+
+        readonly Dictionary<string, Bitmap> kept = new Dictionary<string, Bitmap>();
+        Bitmap Kept(string key, Func<Bitmap> make)
+        {
+            if (!kept.TryGetValue(key, out var made)) kept[key] = made = make();
+            return made;
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                foreach (var b in kept.Values) b.Dispose();
+                kept.Clear();
+                animation.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        // The ground: black, New Tab's dust over it (as large as covers the window, its rings round the middle), and the
+        // title card: 異 alone, the name spaced wide and softly lit, the hairline, the tagline.
+        Bitmap Backdrop()
+        {
+            int w = ClientSize.Width, h = ClientSize.Height;
+            return Kept($"ground|{w}x{h}", () =>
+            {
+                var bmp = new Bitmap(w, h, PixelFormat.Format32bppPArgb);
+                using (var g = Graphics.FromImage(bmp))
+                {
+                    g.SmoothingMode = SmoothingMode.AntiAlias;
+                    g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                    g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                    g.Clear(Ground);
+                    using (var s = typeof(SetupForm).Assembly.GetManifestResourceStream("ura-dust.png"))
+                        if (s != null)
+                            using (var dust = new Bitmap(s))
+                            {
+                                float k = Math.Max(w / (float)dust.Width, h / (float)dust.Height);
+                                float dw = dust.Width * k, dh = dust.Height * k;
+                                g.DrawImage(dust, new RectangleF((w - dw) / 2, (h - dh) / 2, dw, dh));
+                            }
+                    float cx = w / 2f;
+                    using (var mark = Mark.Shape(new RectangleF(cx - S(17), S(22), S(34), S(27))))
+                    using (var bone = new SolidBrush(Color.FromArgb(214, Bone)))
+                        g.FillPath(bone, mark);
+                    DrawLit(g, InstallInfo.AppName, Serif.Family, S(48), .24f, cx, S(60));
+                    DrawHairline(g, cx, S(128), S(420));
+                    var tagline = Words.T(InstallInfo.Tagline);
+                    DrawLit(g, tagline, Serif.For(tagline), S(18), Serif.For(tagline) == Serif.Family ? .16f : .3f, cx, S(140));
+                }
+                return bmp;
+            });
+        }
+
+        // Words as New Tab writes its title: spaced wide (tracking, of the em), filled in bone, in a soft, slightly red
+        // light, centred on cx with the top of the line at top.
+        void DrawLit(Graphics g, string text, FontFamily family, float em, float tracking, float cx, float top)
+        {
+            using (var path = new GraphicsPath())
+            using (var format = (StringFormat)StringFormat.GenericTypographic.Clone())
+            using (var font = new Font(family, em, FontStyle.Regular, GraphicsUnit.Pixel))
+            {
+                format.FormatFlags |= StringFormatFlags.MeasureTrailingSpaces;
+                float x = 0;
+                var letters = System.Globalization.StringInfo.GetTextElementEnumerator(text);
+                while (letters.MoveNext())
+                {
+                    var letter = letters.GetTextElement();
+                    path.AddString(letter, family, (int)FontStyle.Regular, em, new PointF(x, 0), format);
+                    x += g.MeasureString(letter, font, PointF.Empty, format).Width + em * tracking;
+                }
+                x -= em * tracking;   // no room after the last letter
+                using (var move = new Matrix()) { move.Translate(cx - x / 2, top); path.Transform(move); }
+                foreach (var (width, alpha) in new[] { (.45f, 6), (.28f, 11), (.15f, 20), (.07f, 44) })
+                    using (var pen = new Pen(Color.FromArgb(alpha, Glow), em * width) { LineJoin = LineJoin.Round })
+                        g.DrawPath(pen, path);
+                using (var fill = new SolidBrush(Bone)) g.FillPath(fill, path);
+            }
+        }
+
+        // The hairline under New Tab's title: bright in the middle, gone at both ends, on a soft warm glow.
+        void DrawHairline(Graphics g, float cx, float y, float width)
+        {
+            var glow = new RectangleF(cx - width / 2, y - S(8), width, S(16));
+            using (var path = new GraphicsPath())
+            {
+                path.AddEllipse(glow);
+                using (var brush = new PathGradientBrush(path) { CenterColor = Color.FromArgb(105, Ember), SurroundColors = new[] { Color.FromArgb(0, Ember) } })
+                    g.FillPath(brush, path);
+            }
+            var line = new RectangleF(cx - width / 2, y - .5f, width, Math.Max(1f, S(10) / 10f));
+            using (var brush = new LinearGradientBrush(line, Color.Transparent, Color.Transparent, LinearGradientMode.Horizontal))
+            {
+                var core = Color.FromArgb(0xF4, 0xEE, 0xE2);
+                brush.InterpolationColors = new ColorBlend
+                {
+                    Colors = new[] { Color.FromArgb(0, core), core, core, Color.FromArgb(0, core) },
+                    Positions = new[] { 0f, .3f, .7f, 1f },
+                };
+                g.FillRectangle(brush, line);
+            }
+        }
+
+        // A field or a button in New Tab's frame: a plate a little lighter than the ground, black (or the fill given)
+        // inside, and the frame: heavy brackets with rounded corners at the sides, thin lines at the top and bottom, worn
+        // through here and there (the same every time: seed).
+        void DrawFramed(Graphics g, Rectangle r, Color edge, Color inside, int seed)
+        {
+            using (var plate = new SolidBrush(Plate)) g.FillRectangle(plate, r);
+            using (var fill = new SolidBrush(inside)) g.FillRectangle(fill, Rectangle.Inflate(r, -S(4), -S(4)));
+            float scale = S(10) / 10f, side = 2.5f * scale, thin = Math.Max(1f, 1.2f * scale), rad = 3.5f * scale, inset = S(3), stub = S(9);
+            float top = r.Y + inset, bottom = r.Bottom - inset, left = r.X + inset, right = r.Right - inset;
+            var random = new Random(seed);
+            foreach (var y in new[] { top + thin / 2, bottom - thin / 2 })
+            {
+                float x = left + stub - scale;
+                while (x < right - stub + scale)
+                {
+                    float length = Math.Min(right - stub + scale - x, (8 + (float)random.NextDouble() * 46) * scale);
+                    int alpha = random.NextDouble() < .3 ? 128 + random.Next(76) : 216 + random.Next(40);
+                    using (var pen = new Pen(Color.FromArgb(edge.A * alpha / 255, edge), thin)) g.DrawLine(pen, x, y, x + length, y);
+                    x += length + (random.NextDouble() < .45 ? (.8f + (float)random.NextDouble() * 2.2f) * scale : 0);
+                }
+            }
+            using (var pen = new Pen(edge, side))
+            {
+                float xL = left + side / 2, xR = right - side / 2, yT = top + side / 2, yB = bottom - side / 2;
+                using (var p = new GraphicsPath())
+                {
+                    p.AddLine(xL + stub, yT, xL + rad, yT);
+                    p.AddArc(xL, yT, rad * 2, rad * 2, 270, -90);
+                    p.AddLine(xL, yT + rad, xL, yB - rad);
+                    p.AddArc(xL, yB - rad * 2, rad * 2, rad * 2, 180, -90);
+                    p.AddLine(xL + rad, yB, xL + stub, yB);
+                    g.DrawPath(pen, p);
+                }
+                using (var p = new GraphicsPath())
+                {
+                    p.AddLine(xR - stub, yT, xR - rad, yT);
+                    p.AddArc(xR - rad * 2, yT, rad * 2, rad * 2, 270, 90);
+                    p.AddLine(xR, yT + rad, xR, yB - rad);
+                    p.AddArc(xR - rad * 2, yB - rad * 2, rad * 2, rad * 2, 0, 90);
+                    p.AddLine(xR - rad, yB, xR - stub, yB);
+                    g.DrawPath(pen, p);
+                }
+            }
+        }
+
+        // A diamond, as New Tab's switches and sliders: its outline (size: corner to corner), and, when lit, a smaller
+        // diamond inside in the light's color, softly glowing; or filled (fill) as a slider's knob.
+        void DrawDiamond(Graphics g, PointF c, float size, Color edge, Color? lit, Color? fill = null)
+        {
+            PointF[] Diamond(float half) => new[] { new PointF(c.X, c.Y - half), new PointF(c.X + half, c.Y), new PointF(c.X, c.Y + half), new PointF(c.X - half, c.Y) };
+            if (fill.HasValue) using (var b = new SolidBrush(fill.Value)) g.FillPolygon(b, Diamond(size / 2));
+            using (var pen = new Pen(edge, Math.Max(1f, S(10) / 10f))) g.DrawPolygon(pen, Diamond(size / 2));
+            if (!lit.HasValue) return;
+            using (var glow = new SolidBrush(Color.FromArgb(70, lit.Value))) g.FillPolygon(glow, Diamond(size * .36f));
+            using (var b = new SolidBrush(lit.Value)) g.FillPolygon(b, Diamond(size * .25f));
+        }
+
+        // The menu: a box in New Tab's frame with the picked color (a diamond of it) and its name; it opens a list.
+        void DrawMenuBox(Graphics g, int x0, int top, Font font)
+        {
+            menuBox = new Rectangle(x0, top, S(250), S(40));
+            DrawFramed(g, menuBox, menuOpen ? Edge : Edge72, Inside, 3);
+            DrawDiamond(g, new PointF(menuBox.X + S(22), menuBox.Y + menuBox.Height / 2f), S(16), Swatches[picked].Value, null, Swatches[picked].Value);
+            TextRenderer.DrawText(g, Words.T(Swatches[picked].Name), font, new Rectangle(menuBox.X + S(40), menuBox.Y, menuBox.Width - S(72), menuBox.Height), Bone,
+                TextFormatFlags.VerticalCenter | TextFormatFlags.Left);
+            int cx = menuBox.Right - S(22), cy = menuBox.Y + menuBox.Height / 2;
+            using (var pen = new Pen(Quiet, Math.Max(1f, S(15) / 10f)))
+                g.DrawLines(pen, menuOpen ? new[] { new Point(cx - S(5), cy + S(2)), new Point(cx, cy - S(3)), new Point(cx + S(5), cy + S(2)) }
+                                          : new[] { new Point(cx - S(5), cy - S(2)), new Point(cx, cy + S(3)), new Point(cx + S(5), cy - S(2)) });
+        }
+
+        void DrawMenuList(Graphics g, Font font)
+        {
+            int cols = 3, rows = (Swatches.Length + cols - 1) / cols, itemW = S(140), itemH = S(30), inner = S(10);   // shallow enough to end above the button
+            var list = new Rectangle(menuBox.X, menuBox.Bottom + S(6), inner * 2 + itemW * cols, inner * 2 + itemH * rows);
+            using (var b = new SolidBrush(Color.FromArgb(130, 0, 0, 0))) g.FillRectangle(b, Rectangle.Inflate(list, S(6), S(6)));
+            using (var b = new SolidBrush(Ground)) g.FillRectangle(b, list);
+            DrawFramed(g, list, Edge, Inside, 4);
+            for (int i = 0; i < Swatches.Length; i++)
+            {
+                int row = i / cols, col = i % cols;
+                var r = new Rectangle(list.X + inner + col * itemW, list.Y + inner + row * itemH, itemW, itemH);
+                swatchRects[i] = r;
+                if (i == hoverSwatch) using (var b = new SolidBrush(Color.FromArgb(22, 255, 255, 255))) g.FillRectangle(b, Rectangle.Inflate(r, -S(2), -S(2)));
+                var dot = new PointF(r.X + S(16), r.Y + r.Height / 2f);
+                if (i == picked) DrawDiamond(g, dot, S(24), Bone, null);
+                DrawDiamond(g, dot, S(14), Swatches[i].Value, null, Swatches[i].Value);
+                TextRenderer.DrawText(g, Words.T(Swatches[i].Name), font, new Rectangle(r.X + S(34), r.Y, r.Width - S(36), r.Height), i == picked ? Bone : Quiet,
+                    TextFormatFlags.VerticalCenter | TextFormatFlags.Left);
+            }
+        }
+
+        // The button that acts, as New Tab's Save: in its frame, filled with bone (or the picked color); under the
+        // pointer, it lights up; while setup works, it is an empty frame with quiet words.
+        void DrawButton(Graphics g, string text, bool enabled)
+        {
+            int w = S(176), h = S(46);
+            installButton = new Rectangle(ClientSize.Width - S(44) - w, ClientSize.Height - S(30) - h, w, h);
+            var fill = enabled ? (hoverInstall ? Lit(ActionColor) : ActionColor) : Inside;
+            DrawFramed(g, installButton, enabled ? fill : Edge72, fill, 5);
+            using (var font = Serif.Of(13.5f))
+                TextRenderer.DrawText(g, text, font, installButton, enabled ? Ink(fill) : Quiet, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+        }
+
+        Rectangle DrawLink(Graphics g, string text, Point at, Font font)
+        {
+            using (var underlined = new Font(font, FontStyle.Underline))
+            {
+                var size = TextRenderer.MeasureText(text, underlined);
+                TextRenderer.DrawText(g, text, underlined, at, Bone);
+                return new Rectangle(at, size);
+            }
         }
 
         // Microsoft publishes these terms as data for its own download page, not as a page of their own. They are
@@ -781,12 +1143,12 @@ namespace IGYOSetup
         protected override void OnMouseMove(MouseEventArgs e)
         {
             base.OnMouseMove(e);
-            bool over = installButton.Contains(e.Location);
+            bool over = installButton.Contains(e.Location), overBrowse = !installing && !finished && browseLink.Contains(e.Location);
             int swatch = Array.FindIndex(swatchRects, r => r.Contains(e.Location));
             bool clickable = over || browseLink.Contains(e.Location) || closeLink.Contains(e.Location) || (!finished && termsLink.Contains(e.Location))
                 || (!installing && !finished && (toggles.Any(t => t.Contains(e.Location)) || swatch >= 0 || menuBox.Contains(e.Location)));
             Cursor = clickable ? Cursors.Hand : Cursors.Default;
-            if (over != hoverInstall || swatch != hoverSwatch) { hoverInstall = over; hoverSwatch = swatch; Invalidate(); }
+            if (over != hoverInstall || swatch != hoverSwatch || overBrowse != hoverBrowse) { hoverInstall = over; hoverSwatch = swatch; hoverBrowse = overBrowse; Invalidate(); }
         }
 
         protected override async void OnMouseClick(MouseEventArgs e)
@@ -808,7 +1170,7 @@ namespace IGYOSetup
             {
                 // the menu: a click on its box opens it; once open, any click closes it (on a color, after picking it: the
                 // window takes the color at once)
-                if (menuOpen) { int i = Array.FindIndex(swatchRects, r => r.Contains(e.Location)); if (i >= 0) picked = i; }
+                if (menuOpen) { int i = Array.FindIndex(swatchRects, r => r.Contains(e.Location)); if (i >= 0) { picked = i; BackColor = SurvivalLook ? Ground : Deep; Caption(); } }
                 menuOpen = !menuOpen;
                 hoverSwatch = -1;
                 Invalidate();
@@ -835,7 +1197,7 @@ namespace IGYOSetup
             options.Desktop = desktop;
             options.StartMenu = startMenu;
             options.Color = HexOf(Accent);
-            options.Theme = picked == ThemePick ? PickedTheme : null;
+            options.Theme = Swatches[picked].Theme;
             bool waiting = false;   // while the engine of a copy that was just closed is waited for, the line says so
             var progress = new Progress<int>(p => { target = p; if (!waiting) status = p < 92 ? Words.T("Copying files… {0}%", p) : Words.T("Creating shortcuts…"); });
             try
@@ -857,6 +1219,61 @@ namespace IGYOSetup
                 Invalidate();
             }
         }
+    }
+
+    // The serif New Tab is written in, Cormorant Garamond Light (SIL Open Font License 1.1, Fonts\LICENSE-cormorant-
+    // garamond.txt): carried inside setup as a TrueType file made from the WOFF2 file the browser brings (the letters
+    // unchanged; Fonts\README.txt), and lent to this window only, never installed in Windows. Japanese words are in a
+    // Japanese font Windows has, as they are on New Tab.
+    static class Serif
+    {
+        [System.Runtime.InteropServices.DllImport("gdi32.dll")]
+        static extern IntPtr AddFontMemResourceEx(IntPtr data, uint size, IntPtr reserved, ref uint count);
+
+        static PrivateFontCollection collection;
+        static FontFamily family, japanese;
+
+        public static FontFamily Family { get { Load(); return family ?? FontFamily.GenericSerif; } }
+
+        static void Load()
+        {
+            if (collection != null) return;
+            collection = new PrivateFontCollection();
+            try
+            {
+                using (var stream = typeof(Serif).Assembly.GetManifestResourceStream("cormorant.ttf"))
+                using (var memory = new MemoryStream())
+                {
+                    stream.CopyTo(memory);
+                    var bytes = memory.ToArray();
+                    var data = System.Runtime.InteropServices.Marshal.AllocCoTaskMem(bytes.Length);   // kept while setup runs: GDI+ and GDI both read it
+                    System.Runtime.InteropServices.Marshal.Copy(bytes, 0, data, bytes.Length);
+                    collection.AddMemoryFont(data, bytes.Length);
+                    uint count = 0;
+                    AddFontMemResourceEx(data, (uint)bytes.Length, IntPtr.Zero, ref count);   // so words drawn by GDI (TextRenderer) find it too
+                    family = collection.Families.Length > 0 ? collection.Families[0] : null;
+                }
+            }
+            catch { family = null; }
+        }
+
+        static FontFamily Japanese
+        {
+            get
+            {
+                if (japanese != null) return japanese;
+                foreach (var name in new[] { "Yu Mincho", "Yu Gothic UI", "Yu Gothic", "Meiryo UI", "MS Gothic" })
+                    try { return japanese = new FontFamily(name); } catch (ArgumentException) { }
+                return japanese = FontFamily.GenericSansSerif;
+            }
+        }
+
+        // The family for some words: the serif, or a Japanese font for Japanese words.
+        public static FontFamily For(string text) =>
+            text.Any(c => c > 'ɏ' && c != '…' && c != '—' && c != '–' && !char.IsWhiteSpace(c)) ? Japanese : Family;
+
+        // Setup's own words at a size in points: the serif, or, when setup speaks Japanese, the Japanese font.
+        public static Font Of(float points) => new Font(Words.Japanese ? Japanese : Family, points, FontStyle.Regular, GraphicsUnit.Point);
     }
 
     // IGYO's mark, drawn as the app's icon draws it (tools\make-icon.ps1, IGYOSeal: change both together): since 27 Nov
@@ -905,6 +1322,7 @@ namespace IGYOSetup
             return Canvas(k, box.X + (box.Width - w * k) / 2 - x0 * k, box.Y + (box.Height - h * k) / 2 - y0 * k);
         }
     }
+
 
     // IGYO's name as the logo book sets it (the make-logo skill, with the 異 seal): Dela Gothic One (SIL Open Font
     // License 1.1), tracked 20 thousandths of the em, outlined, so setup needs no font for it. Its contours in the

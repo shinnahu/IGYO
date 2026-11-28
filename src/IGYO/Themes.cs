@@ -110,9 +110,10 @@ namespace IGYO
     static class ThemeStore
     {
         public const string Auto = "auto";
-        // The look IGYO starts in: Subculture, the brand book's black and white (his words, 27 Nov 2026: "create a
-        // subculture theme for the entire browser and make it default"). Automatic stays one to choose.
-        public const string Default = "subculture";
+        // The look IGYO starts in: IGYO Dark (his words, 28 Nov 2026, of Survival, the default before: "Do not make
+        // Survival the default theme, I think is too style specific for a normal user, Bring back the Igyo dark
+        // default"). Automatic and Survival stay ones to choose.
+        public const string Default = "igyo-dark";
         const int MaxFileBytes = 6 * 1024 * 1024, MaxCss = 200 * 1024, MaxWallpaper = 5 * 1024 * 1024;
 
         static readonly Regex IdRule = new Regex("^[a-z0-9][a-z0-9-]{0,47}$", RegexOptions.Compiled);
@@ -140,6 +141,7 @@ namespace IGYO
             ["Graphite"] = "igyo-dark", ["Ocean"] = "ocean", ["Forest"] = "forest", ["Rose"] = "rose",
             ["tacit-dark"] = "igyo-dark", ["tacit-light"] = "igyo-light",
             ["guild"] = Default,   // a look taken out on 17 Nov 2026 (its side rail of tabs upset the other looks when switching)
+            ["subculture"] = "survival",   // its name until 28 Nov 2026 ("the theme can be called Survival")
         };
 
         public static readonly Dictionary<string, string> LegacyAccents = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)

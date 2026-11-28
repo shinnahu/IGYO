@@ -11,7 +11,8 @@ Fontsource project (https://fontsource.org), downloaded unchanged from the jsDel
 it (https://registry.npmjs.org/@fontsource/averia-libre/-/averia-libre-5.3.0.tgz, SHA-1
 86213453a28d4a8442c327cf594781714a667954 as the registry lists it) on 17 Nov 2026, and Google Sans Flex the same way
 (https://registry.npmjs.org/@fontsource/google-sans-flex/-/google-sans-flex-5.3.2.tgz, SHA-1
-250ab501fb0d0febe7abae56b7df1e5508f756ab as the registry lists it) on 17 Nov 2026.
+250ab501fb0d0febe7abae56b7df1e5508f756ab as the registry lists it) on 17 Nov 2026. Shippori Mincho B1 is the one file
+not packaged by Fontsource: a few characters cut out of the whole font as Google Fonts keeps it (see its entry).
 
 Averia Libre
   Copyright (c) 2011, Dan Sayers (i@iotic.com), with Reserved Font Name 'Averia' and 'Averia Libre'.
@@ -152,4 +153,22 @@ Saira
   saira-latin-ext-wght-italic.woff2
     27992 bytes, SHA-256 884e553d488460d41e271c2afb3be1fa1148c9021786b8e408ddeaa41109915c
     https://cdn.jsdelivr.net/fontsource/fonts/saira:vf@5.3.0/latin-ext-wght-italic.woff2
+
+Shippori Mincho B1
+  Copyright 2021 The Shippori Mincho Project Authors (https://github.com/fontdasu/ShipporiMincho)
+  Font version: Version 3.110. License: LICENSE-shippori-mincho-b1.txt (the OFL.txt beside the font in Google
+  Fonts' repository; it names no Reserved Font Name).
+  shippori-mincho-b1-japanese-date-500-normal.woff2
+    9264 bytes, SHA-256 c003b1d406a733159ca15d1986552d688e69bfaba727ca0d72a4b9c15cf0e0fa
+    Not from Fontsource: only the space, the ideographic space, the figures 0-9 and the kanji of a date and of the
+    name, 月 日 曜 火 水 木 金 土 午 前 後 異 形 (U+0020, U+0030-0039, U+3000, U+6708, U+65E5, U+66DC, U+706B,
+    U+6C34, U+6728, U+91D1, U+571F, U+5348, U+524D, U+5F8C, U+7570, U+5F62), cut on 28 Nov 2026 from the whole
+    font as Google Fonts keeps it, downloaded on 27 Nov 2026:
+    https://raw.githubusercontent.com/google/fonts/main/ofl/shipporiminchob1/ShipporiMinchoB1-Medium.ttf
+    (15185140 bytes, SHA-256 0712348124729e30507a9ed9d7c8939125f13605954596acfe0ec4a6341e3b9d)
+    with fontTools 4.65.0:
+      pyftsubset ShipporiMinchoB1-Medium.ttf --unicodes=U+0020,U+0030-0039,U+3000,U+6708,U+65E5,U+66DC,U+706B,
+        U+6C34,U+6728,U+91D1,U+571F,U+5348,U+524D,U+5F8C,U+7570,U+5F62 --name-IDs=* --name-languages=*
+        --notdef-outline --layout-features=*
+    then packed as WOFF2 with every table left as it is (no WOFF2 transforms), compressed with Brotli.
 

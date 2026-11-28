@@ -43,6 +43,7 @@
     pictures: Array.isArray(T.pictures) ? T.pictures : [],
     picture: T.picture || '',
     rotate: !!T.rotate,
+    dust: T.dust !== false,   // falling dust, where the look has it
   };
   let shown = T.shown || '';
 
@@ -77,6 +78,7 @@
         shortcuts: state.shortcuts,
         picture: state.picture,
         rotate: state.rotate,
+        dust: state.dust,
       };
       api('/api/save', { data: JSON.stringify(data) }).catch(() => toast(tr("Couldn't save that change.")));
     }, 120);
@@ -115,7 +117,7 @@
   const timeFormat = new Intl.DateTimeFormat(language, { hour: 'numeric', minute: '2-digit' });
   const dateFormat = new Intl.DateTimeFormat(language, { weekday: 'long', day: 'numeric', month: 'long' });
   // A look may have the clock written as a Japanese phone writes it, whatever the language (the option "clock: ja",
-  // Subculture's): 18:59 under 11月27日 金曜日.
+  // Survival's): 18:59 under 11月27日 金曜日.
   const phoneTime = new Intl.DateTimeFormat('ja-JP', { hour: 'numeric', minute: '2-digit', hourCycle: 'h23' });
   const phoneDay = new Intl.DateTimeFormat('ja-JP', { month: 'long', day: 'numeric' });
   const phoneWeekday = new Intl.DateTimeFormat('ja-JP', { weekday: 'long' });
@@ -318,6 +320,48 @@
     if (!animate) { showBackground(id); return; }
     $('backdrop').classList.remove('ready');
     setTimeout(() => showBackground(id), 230);
+  }
+
+  // ----- falling dust -----
+
+  // A look can have dust falling slowly through the page: its kit says so with --nt-dust: fall (Survival's does). A
+  // few dozen specks, each a tiny element the compositor moves on its own, along a path drawn once here: no canvas, no
+  // picture, nothing redrawn while they fall, so it costs next to no memory. Off with Customize > Falling dust, with
+  // animations off (the browser's setting or Windows' "reduce motion"), and in a look without it.
+  const lookHasDust = () => getComputedStyle(root).getPropertyValue('--nt-dust').trim() === 'fall';
+  let dust = null;
+  function applyDust() {
+    const has = lookHasDust();
+    $('dust-row').hidden = !has;
+    $('dust-toggle').checked = state.dust;
+    $('dust-toggle').disabled = readOnly || !animate;
+    const want = has && state.dust && animate;
+    if (!want) { if (dust) { dust.remove(); dust = null; } return; }
+    if (dust) return;
+    dust = document.createElement('div');
+    dust.id = 'dust';
+    dust.setAttribute('aria-hidden', 'true');
+    const count = Math.round(Math.max(16, Math.min(36, innerWidth * innerHeight / 56000)));
+    for (let i = 0; i < count; i++) {
+      const speck = document.createElement('i');
+      speck.className = 'nt-speck' + (Math.random() < 0.18 ? ' lit' : '');   // a few catch the light
+      const size = (1 + Math.random() * 1.8).toFixed(2) + 'px';
+      speck.style.left = (Math.random() * 100).toFixed(2) + '%';
+      speck.style.width = size;
+      speck.style.height = size;
+      speck.style.opacity = (0.16 + Math.random() * 0.4).toFixed(2);
+      dust.append(speck);
+      // down the page in 16 to 38 seconds, drifting a little to one side and back
+      const drift = (Math.random() < 0.5 ? -1 : 1) * (12 + Math.random() * 34);
+      const duration = 16000 + Math.random() * 22000;
+      speck.animate([
+        { transform: 'translate3d(0, -2vh, 0)', offset: 0 },
+        { transform: `translate3d(${drift.toFixed(1)}px, 30vh, 0)`, offset: 0.3 },
+        { transform: `translate3d(${(-drift * 0.4).toFixed(1)}px, 62vh, 0)`, offset: 0.6 },
+        { transform: `translate3d(${(drift * 0.7).toFixed(1)}px, 104vh, 0)`, offset: 1 },
+      ], { duration, delay: -Math.random() * duration, iterations: Infinity, easing: 'linear' });
+    }
+    $('backdrop').after(dust);   // over the ground, under everything else
   }
 
   // ----- shortcuts -----
@@ -641,6 +685,7 @@
     blurTimer = setTimeout(() => showBackground(pictureById(shown) ? shown : ''), 80);
   });
   $('rotate').addEventListener('change', (event) => { state.rotate = event.target.checked; save(); });
+  $('dust-toggle').addEventListener('change', (event) => { state.dust = event.target.checked; applyDust(); save(); });
 
   // ----- start -----
 
@@ -648,6 +693,7 @@
   applyVisibility();
   renderShortcuts();
   showBackground(shown);
+  applyDust();
   setTimeout(() => $('shortcuts').classList.add('settled'), 1400);
   // A new tab starts in the address bar; once you click into the page, typing goes to the search box.
   window.addEventListener('focus', () => {
@@ -657,5 +703,6 @@
   // and show yours the way the new look wants it (as it is, or out of focus).
   window.addEventListener('igyo-theme', () => {
     showBackground(pictureById(shown) ? shown : '');
+    applyDust();   // the new look may have dust falling, or none
   });
 })();

@@ -2,8 +2,13 @@
    the name in Dela Gothic One) and his references (27 Nov 2026: metal and gothic street wear, chrome thorns, the
    menus of old survival-horror and role-playing games). Black and silver, square everything, hairline frames; what
    is chosen is framed in white and pointed at with a small ▸, as a game menu points at its line; labels in spaced
-   capitals; headings and New Tab's clock in Dela Gothic One; 異 at the left of the tab strip; site icons in color.
-   Options: cursor (on|off), mark (on|off), icons (color|mono), window (square|round). */
+   capitals; headings in Dela Gothic One; a gothic cross at the left of the tab strip; site icons in color. The tab on
+   show, the address bar in use and New Tab's buttons are framed like a worn game panel: heavy rounded brackets at
+   the sides, thin worn lines at the top and bottom. New Tab is a title card and a pause menu: dust on black, bone
+   letters in a serif (see its section). Survival is its theme (Subculture until 28 Nov 2026), and with it every page
+   takes that look (see "Survival, all of the browser" at the end).
+   Options: white (off|on), cursor (on|off), tabarrow (on|off), mark (on|off), icons (color|mono), clock (ja|language),
+   window (square|round). */
 
 :root {
   --radius: 0;
@@ -22,36 +27,59 @@
   --ura-silver: color-mix(in oklab, var(--c-ink) 46%, transparent);    /* a frame under the pointer */
   --ura-cursor: "\25B6\FE0E";                                           /* ▶ as text, not as an emoji */
   --ura-track: .14em;
+  --nt-dust: fall;   /* New Tab has dust falling, slowly and thinly (Customize > Falling dust turns it off) */
+  /* The worn frame of his picture (28 Nov 2026: a game's panel, sent with "update the outlines of tab selected and
+     searchbar active to not be just a square outline, Replace the hex shapes you made for the New tab"): left and
+     right sides heavy brackets with rounded corners, top and bottom thin lines worn through here and there, a few
+     nicks and a little grit. A mask, used with -webkit-mask-box-image (slice 12, 12px, round), so whatever paints
+     under it gives the frame its color. Made from numbers by a small script of mine; nothing traced. */
+  --ura-serif: "Cormorant Garamond", "Shippori Mincho B1", "Palatino Linotype", "Book Antiqua", Georgia, serif;   /* New Tab's serif, also the tabs' and the address bar's */
+  --ura-lit: #e35b22;        /* a diamond that is on */
+  --ura-edge-ink: #a5a49f;   /* the frame's color: light grey, not white (his words, 28 Nov 2026: "don't make the frame outline strongly white, tone down a bit like A5A49F") */
+  --ura-bracket: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='48' viewBox='0 0 320 48'%3E%3Cmask id='w'%3E%3Crect width='320' height='48' fill='%23fff'/%3E%3Ccircle cx='3.52' cy='31.14' r='0.37'/%3E%3Ccircle cx='3.03' cy='35.06' r='0.8'/%3E%3Ccircle cx='4.28' cy='11.92' r='0.68'/%3E%3Ccircle cx='315.43' cy='11.47' r='0.53'/%3E%3Ccircle cx='316.97' cy='32.7' r='0.54'/%3E%3Ccircle cx='316.54' cy='38.92' r='0.67'/%3E%3C/mask%3E%3Cpath d='M11 4.6H7.75Q4.25 4.6 4.25 8.1V39.9Q4.25 43.4 7.75 43.4H11' fill='none' stroke='%23000' stroke-width='2.5' mask='url(%23w)'/%3E%3Cpath d='M309 4.6H312.25Q315.75 4.6 315.75 8.1V39.9Q315.75 43.4 312.25 43.4H309' fill='none' stroke='%23000' stroke-width='2.5' mask='url(%23w)'/%3E%3Crect x='10' y='3.91' width='8.64' height='1.2' fill-opacity='0.86'/%3E%3Crect x='18.64' y='4.05' width='44.41' height='1.2' fill-opacity='0.66'/%3E%3Crect x='65.2' y='3.89' width='35.33' height='1.2' fill-opacity='0.99'/%3E%3Crect x='103.28' y='4.04' width='13.12' height='1.2' fill-opacity='0.9'/%3E%3Crect x='116.4' y='4.11' width='31.1' height='1.2' fill-opacity='0.76'/%3E%3Crect x='147.5' y='4.03' width='23.63' height='1.2' fill-opacity='0.55'/%3E%3Crect x='171.13' y='3.9' width='38.38' height='1.2' fill-opacity='0.87'/%3E%3Crect x='210.61' y='3.97' width='29.72' height='1.2' fill-opacity='0.94'/%3E%3Crect x='240.32' y='3.97' width='49.85' height='1.2' fill-opacity='0.98'/%3E%3Crect x='290.17' y='3.97' width='8.41' height='1.2' fill-opacity='0.95'/%3E%3Crect x='300.12' y='4.07' width='9.88' height='1.2' fill-opacity='0.61'/%3E%3Crect x='10' y='42.87' width='15.33' height='1.2' fill-opacity='1'/%3E%3Crect x='25.33' y='42.91' width='27.38' height='1.2' fill-opacity='0.63'/%3E%3Crect x='52.71' y='42.86' width='38.75' height='1.2' fill-opacity='0.94'/%3E%3Crect x='91.46' y='42.92' width='42.76' height='1.2' fill-opacity='0.94'/%3E%3Crect x='135.07' y='42.81' width='42.73' height='1.2' fill-opacity='0.86'/%3E%3Crect x='177.8' y='42.79' width='10.97' height='1.2' fill-opacity='0.96'/%3E%3Crect x='188.77' y='42.84' width='11.85' height='1.2' fill-opacity='0.9'/%3E%3Crect x='200.62' y='42.85' width='24.62' height='1.2' fill-opacity='0.97'/%3E%3Crect x='225.24' y='42.94' width='15.5' height='1.2' fill-opacity='0.93'/%3E%3Crect x='243.15' y='42.77' width='25.56' height='1.2' fill-opacity='0.54'/%3E%3Crect x='269.61' y='42.76' width='32.08' height='1.2' fill-opacity='0.56'/%3E%3Crect x='301.69' y='42.93' width='8.31' height='1.2' fill-opacity='0.99'/%3E%3Ccircle cx='1.28' cy='47.57' r='0.68' fill-opacity='0.24'/%3E%3Ccircle cx='7.77' cy='45.94' r='0.7' fill-opacity='0.3'/%3E%3Ccircle cx='7.13' cy='0.45' r='0.58' fill-opacity='0.3'/%3E%3Ccircle cx='318.24' cy='45.05' r='0.58' fill-opacity='0.26'/%3E%3Ccircle cx='1.21' cy='2.64' r='0.58' fill-opacity='0.16'/%3E%3Ccircle cx='319.14' cy='44.92' r='0.41' fill-opacity='0.27'/%3E%3Ccircle cx='2.14' cy='2.69' r='0.39' fill-opacity='0.17'/%3E%3Ccircle cx='312.73' cy='47.15' r='0.44' fill-opacity='0.31'/%3E%3Ccircle cx='7.53' cy='45.16' r='0.51' fill-opacity='0.24'/%3E%3Ccircle cx='315.01' cy='45.86' r='0.63' fill-opacity='0.33'/%3E%3C/svg%3E");
 }
 
 body { letter-spacing: .01em; }
 
-/* The cursor: a small ▸ before whatever is chosen (option "cursor: off" leaves it out). */
+/* The cursor: a small ▸ before whatever is chosen (option "cursor: off" leaves it out). Not in the address bar's
+   suggestions (his words, 28 Nov 2026: "Remove the small arrow in the search suggestions"). */
 .tc-tab.is-active .tc-tab-title::before,
 .t-menu-item.is-active::before, .t-menu-item:focus-visible::before,
-.tc-suggest-row.is-active::before,
 .t-dialog h2::before {
   content: var(--ura-cursor); margin-right: 7px; font-size: .72em; font-family: "Segoe UI Symbol", var(--f-ui); color: var(--c-ink);
 }
-.t-menu-item.is-active::before, .t-menu-item:focus-visible::before, .tc-suggest-row.is-active::before {
+.t-menu-item.is-active::before, .t-menu-item:focus-visible::before {
   position: absolute; left: 4px; margin: 0;
 }
+/* on the tab on show: a little smaller, softly lit (the slightly red light of New Tab's words) and in the middle of
+   the title's letters (his words, 28 Nov 2026: "Make the triangle arrow on the tab to be a bit smaller, and to have a
+   slightly glow, and center vertically, right now is a bit down", then "Tab arrow is a bit up now, put a few pixels
+   down", then "Now the arrow is a few pixels down, fix it"): its middle halfway between the middle of the small
+   letters (.04em put it there: too low) and the middle of the capitals (.3em: too high) */
+.tc-tab.is-active .tc-tab-title::before {
+  display: inline-block; font-size: .56em; margin-right: 6px; vertical-align: .17em;
+  text-shadow: 0 0 3px color-mix(in oklab, color-mix(in oklab, var(--c-ink), #ff5a3c 42%) 70%, transparent), 0 0 7px color-mix(in oklab, #ff6446 30%, transparent);
+}
+/* the tab's arrow alone can be turned off (option "tabarrow: off"; his words, 28 Nov 2026: "Make the tab arrow able to
+   disable it on customize"); "cursor: off" turns off every one */
+:root[data-o-tabarrow="off"] .tc-tab.is-active .tc-tab-title::before,
 :root[data-o-cursor="off"] .tc-tab.is-active .tc-tab-title::before,
 :root[data-o-cursor="off"] .t-menu-item.is-active::before, :root[data-o-cursor="off"] .t-menu-item:focus-visible::before,
-:root[data-o-cursor="off"] .tc-suggest-row.is-active::before,
 :root[data-o-cursor="off"] .t-dialog h2::before { content: none; }
 
 /* ----- frame ----- */
 
 .tc-tabstrip { gap: 0; box-shadow: inset 0 -1px 0 var(--ura-hair); }
 
-/* 異 at the left of the strip, white as on the seal (option "mark: off" hides it), in the middle of a cell that runs
-   from the window's edge (over the strip's own 8px) to the hairline at its right */
+/* A gothic cross at the left of the strip, where 異 was (his words, 28 Nov 2026: "Replace the top left corner Igyo
+   logo by this Gothic cross for Search Tabs"): the cross of his picture drawn again (not traced), three arms ending
+   in pointed heads and a long blade below, in the strip's letters' color (option "mark: off" hides it), in the
+   middle of a cell that runs from the window's edge (over the strip's own 8px) to the hairline at its right */
 .tc-brand {
   display: flex; align-items: center; justify-content: center; align-self: stretch; box-sizing: border-box;
   flex: none; width: 52px; padding: 0 1px 0 0; margin: 0 4px 0 -8px; box-shadow: inset -1px 0 0 var(--ura-hair);
 }
-.tc-brand-mark { display: block; width: 21px; height: 17px; background: var(--c-frame-ink); -webkit-mask: url("/shared/mark.svg") center / contain no-repeat; mask: url("/shared/mark.svg") center / contain no-repeat; }
+.tc-brand-mark { display: block; width: 14px; height: 22px; background: var(--c-frame-ink); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 318'%3E%3Cpath d='M100 4Q107 25 124 39Q107 52 106 85Q106 89 110 89Q150 89 166 71Q174 88 193 95Q174 102 166 119Q150 101 110 101Q106 101 106 105Q106 140 120 154Q104 225 100 314Q96 225 80 154Q94 140 94 105Q94 101 90 101Q50 101 34 119Q26 102 7 95Q26 88 34 71Q50 89 90 89Q94 89 94 85Q93 52 76 39Q93 25 100 4Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 318'%3E%3Cpath d='M100 4Q107 25 124 39Q107 52 106 85Q106 89 110 89Q150 89 166 71Q174 88 193 95Q174 102 166 119Q150 101 110 101Q106 101 106 105Q106 140 120 154Q104 225 100 314Q96 225 80 154Q94 140 94 105Q94 101 90 101Q50 101 34 119Q26 102 7 95Q26 88 34 71Q50 89 90 89Q94 89 94 85Q93 52 76 39Q93 25 100 4Z'/%3E%3C/svg%3E") center / contain no-repeat; }
 .tc-brand-name { display: none; }
 :root[data-o-mark="off"] .tc-brand { display: none; }
 /* it opens the tab search: lit under the pointer and while the search is open */
@@ -67,9 +95,16 @@ body { letter-spacing: .01em; }
   transition: box-shadow var(--t-1) linear, color var(--t-1) linear, background-color var(--t-1) linear;
 }
 .tc-tab + .tc-tab::before { display: none; }
-.tc-tab:hover { background: transparent; color: var(--c-frame-ink); box-shadow: inset 0 0 0 1px var(--ura-hair); }
-.tc-tab.is-active { background: var(--c-surface); color: var(--c-ink); box-shadow: inset 0 0 0 1px var(--c-ink); }
-.tc-tab-title { font-size: 11.500px; letter-spacing: .02em; }
+.tc-tab:hover { background: transparent; color: var(--c-frame-ink); box-shadow: none; }
+.tc-tab.is-active { background: var(--c-surface); color: var(--c-ink); box-shadow: none; }
+/* the tab on show in the worn frame (--ura-bracket), light grey */
+.tc-tab.is-active::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--ura-edge-ink);
+  -webkit-mask-box-image-source: var(--ura-bracket); -webkit-mask-box-image-slice: 12; -webkit-mask-box-image-width: 12px; -webkit-mask-box-image-repeat: round;
+}
+/* the titles in New Tab's serif, a size up as its letters are small for their size (his words, 28 Nov 2026: "Update
+   font of tabs and searchbar to be the same as the New tab ones") */
+.tc-tab-title { font: 300 14.500px/1.2 var(--ura-serif); letter-spacing: .03em; }
 .tc-tab-index { font: 500 9.500px/1 var(--f-mono); letter-spacing: 0; opacity: .7; }
 .tc-tab-close { border-radius: 0; }
 .tc-tab-close:hover { background: var(--c-ink); color: var(--c-surface); }
@@ -82,9 +117,9 @@ body { letter-spacing: .01em; }
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.02 3.81L9.61 1.43L14.17 7.18L10.74 12.99L4.69 11.95L3.62 6.52L7.81 3.92L11.24 6.56L10.13 10.12L7.01 10.27L6.07 7.92L7.54 6.68' fill='none' stroke='%23000'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.02 3.81L9.61 1.43L14.17 7.18L10.74 12.99L4.69 11.95L3.62 6.52L7.81 3.92L11.24 6.56L10.13 10.12L7.01 10.27L6.07 7.92L7.54 6.68' fill='none' stroke='%23000'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
-.tc-tab.is-dragging { box-shadow: inset 0 0 0 1px var(--c-ink), var(--shadow-3); }
+.tc-tab.is-dragging { box-shadow: var(--shadow-3); }
 
-.tc-newtab { border-radius: 0; box-shadow: inset 0 0 0 1px var(--ura-hair); }
+.tc-newtab { position: relative; border-radius: 0; box-shadow: none; }
 /* a gothic cross in place of the + (his words, 27 Nov 2026: "Can the + of new tab be a gothic cross instead?", then
    "gothic-f", "all ends should be pointy", "cross middle should be centered"): four equal arms crossing in the very
    middle, each ending in a head with nearly straight sides that comes to a sharp point, and a pointed diamond where
@@ -95,7 +130,7 @@ body { letter-spacing: .01em; }
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11.1 1.2H12.9V22.8H11.1ZM1.2 11.1H22.8V12.9H1.2ZM12 0.2Q13.36 3.8 15.4 6.2Q13.36 7.4 12 9.2Q10.64 7.4 8.6 6.2Q10.64 3.8 12 0.2ZM12 23.8Q10.64 20.2 8.6 17.8Q10.64 16.6 12 14.8Q13.36 16.6 15.4 17.8Q13.36 20.2 12 23.8ZM0.2 12Q3.8 10.64 6.2 8.6Q7.4 10.64 9.2 12Q7.4 13.36 6.2 15.4Q3.8 13.36 0.2 12ZM23.8 12Q20.2 13.36 17.8 15.4Q16.6 13.36 14.8 12Q16.6 10.64 17.8 8.6Q20.2 10.64 23.8 12ZM12 9Q13.2 10.8 15 12Q13.2 13.2 12 15Q10.8 13.2 9 12Q10.8 10.8 12 9Z'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11.1 1.2H12.9V22.8H11.1ZM1.2 11.1H22.8V12.9H1.2ZM12 0.2Q13.36 3.8 15.4 6.2Q13.36 7.4 12 9.2Q10.64 7.4 8.6 6.2Q10.64 3.8 12 0.2ZM12 23.8Q10.64 20.2 8.6 17.8Q10.64 16.6 12 14.8Q13.36 16.6 15.4 17.8Q13.36 20.2 12 23.8ZM0.2 12Q3.8 10.64 6.2 8.6Q7.4 10.64 9.2 12Q7.4 13.36 6.2 15.4Q3.8 13.36 0.2 12ZM23.8 12Q20.2 13.36 17.8 15.4Q16.6 13.36 14.8 12Q16.6 10.64 17.8 8.6Q20.2 10.64 23.8 12ZM12 9Q13.2 10.8 15 12Q13.2 13.2 12 15Q10.8 13.2 9 12Q10.8 10.8 12 9Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.tc-newtab:hover { background: transparent; box-shadow: inset 0 0 0 1px var(--c-frame-ink); }
+.tc-newtab:hover { background: transparent; box-shadow: none; }
 .tc-newtab:active { transform: none; }
 
 .tc-wincontrols button { border-radius: 0; }
@@ -114,8 +149,8 @@ body { letter-spacing: .01em; }
 /* ----- toolbar ----- */
 
 .tc-toolbar { box-shadow: inset 0 -1px 0 var(--ura-hair); }
-.tc-btn { border-radius: 0; box-shadow: inset 0 0 0 1px transparent; }
-.tc-btn:hover, .tc-btn.is-open { background: transparent; box-shadow: inset 0 0 0 1px var(--ura-silver); }
+.tc-btn { position: relative; border-radius: 0; box-shadow: none; }
+.tc-btn:hover, .tc-btn.is-open { background: transparent; box-shadow: none; }
 /* what is on (a saved page's favourites button, a tool or extension at work) is lit, with no square around it (his
    words, 27 Nov 2026: "Remove the outline square from a favorite website", "Remove the square outline from active
    extensions") */
@@ -125,8 +160,15 @@ body { letter-spacing: .01em; }
 .tc-profile img { border-radius: 0; }
 
 .tc-omnibox { border-radius: 0; border: 1px solid var(--ura-hair); }
-.tc-omnibox:hover { border-color: var(--ura-silver); }
-.tc-omnibox.is-focused { border-color: var(--c-ink); box-shadow: none; background: var(--c-field); }
+.tc-omnibox:hover { border-color: transparent; }
+.tc-omnibox.is-focused { border-color: transparent; box-shadow: none; background: var(--c-field); }
+/* in use, it is in the worn frame (--ura-bracket), light grey, its lines on the bar's own edge */
+.tc-omnibox.is-focused::after {
+  content: ""; position: absolute; inset: -4px; pointer-events: none; background: var(--ura-edge-ink);
+  -webkit-mask-box-image-source: var(--ura-bracket); -webkit-mask-box-image-slice: 12; -webkit-mask-box-image-width: 12px; -webkit-mask-box-image-repeat: round;
+}
+/* what you type and the address, in New Tab's serif ("Update font of tabs and searchbar to be the same as the New tab ones") */
+.tc-omni-input, .tc-omni-display { font: 300 17px/1 var(--ura-serif); letter-spacing: .02em; }
 .tc-omni-star, .tc-omni-zoom { border-radius: 0; }
 .tc-omni-star.is-on { color: var(--c-ink); }
 /* Favourites: Specimen's icon, IGYO's own mark in place of the classic star (dimmed until the page is saved, then
@@ -138,14 +180,14 @@ body { letter-spacing: .01em; }
 
 /* ----- bookmarks bar ----- */
 
-.tc-bm { border-radius: 0; font-size: 11px; letter-spacing: .03em; box-shadow: inset 0 0 0 1px transparent; }
-.tc-bm:hover, .tc-bm.is-open { background: transparent; box-shadow: inset 0 0 0 1px var(--ura-silver); color: var(--c-ink); }
+.tc-bm { position: relative; border-radius: 0; font-size: 11px; letter-spacing: .03em; box-shadow: none; }
+.tc-bm:hover, .tc-bm.is-open { background: transparent; box-shadow: none; color: var(--c-ink); }
 .tc-bm-empty { text-transform: uppercase; letter-spacing: var(--ura-track); font-size: 10px; }
 .tc-bookmarks { box-shadow: inset 0 -1px 0 var(--ura-hair); }
 
 /* ----- menus, dialogs, notices ----- */
 
-.t-menu { border-radius: 0; border: 1px solid var(--c-ink); box-shadow: 0 14px 40px rgb(0 0 0 / .6); }
+.t-menu { border-radius: 0; border: 1px solid transparent; box-shadow: 0 14px 40px rgb(0 0 0 / .6); }
 .t-menu-item { position: relative; border-radius: 0; padding-left: 18px; }
 .t-menu-item.is-active, .t-menu-item.is-open, .t-menu-item:focus-visible { background: color-mix(in oklab, var(--c-ink) 9%, transparent); color: var(--c-ink); }
 .t-menu-item:active { background: color-mix(in oklab, var(--c-ink) 16%, transparent); }
@@ -157,41 +199,54 @@ body { letter-spacing: .01em; }
 @keyframes ura-open { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(-12px -12px -40px -12px); } }
 @keyframes ura-close { to { opacity: 0; } }
 
-.t-dialog { border-radius: 0; border: 1px solid var(--c-ink); }
+.t-dialog { border-radius: 0; border: 1px solid transparent; }
 .t-dialog h2 { font: 400 15px/1.3 var(--f-display); letter-spacing: .04em; }
 .tc-layer.is-dim .tc-scrim { background: rgb(0 0 0 / .62); }
 
-.t-btn { border-radius: 0; border: 1px solid var(--ura-silver); background: transparent; font-size: 11px; text-transform: uppercase; letter-spacing: var(--ura-track); }
-.t-btn:hover { background: transparent; border-color: var(--c-ink); color: var(--c-ink); }
-.t-btn:active { transform: none; background: color-mix(in oklab, var(--c-ink) 12%, transparent); }
-.t-btn.is-primary { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-accent-ink); }
-.t-btn.is-primary:hover { background: color-mix(in oklab, var(--c-accent), var(--c-page) 14%); color: var(--c-accent-ink); }
-.t-btn.is-danger { color: var(--c-bad); border-color: var(--c-bad); }
-.t-btn.is-destructive, .t-btn.is-destructive:hover { background: var(--c-bad); border-color: var(--c-bad); color: #fff; }
-.t-btn.is-ghost { border-color: transparent; }
-.t-iconbtn { border-radius: 0; }
-.t-iconbtn:hover { background: transparent; box-shadow: inset 0 0 0 1px var(--ura-silver); }
+.t-btn {
+  position: relative; isolation: isolate; border-radius: 0; border-color: transparent;
+  background: color-mix(in oklab, #fff 6%, transparent); letter-spacing: .05em; min-height: 34px; padding: 0 18px;
+}
+.t-btn:hover { background: color-mix(in oklab, #fff 6%, transparent); border-color: transparent; color: var(--c-ink); }
+.t-btn:active { transform: none; }
+.t-btn::before, .t-btn::after { content: ""; position: absolute; pointer-events: none; }
+.t-btn::before { inset: -1px; z-index: -1; background: var(--ura-btn-edge, color-mix(in oklab, var(--ura-edge-ink) 72%, transparent)); -webkit-mask-box-image-source: var(--ura-bracket); -webkit-mask-box-image-slice: 12; -webkit-mask-box-image-width: 12px; -webkit-mask-box-image-repeat: round; }
+.t-btn::after { inset: 3px; z-index: -2; background: var(--ura-btn-fill, color-mix(in oklab, #050505 92%, transparent)); }
+.t-btn:hover::before, .t-btn:focus-visible::before { --ura-btn-edge: var(--ura-edge-ink); }
+.t-btn:focus-visible { box-shadow: none; }
+.t-btn.is-primary { --ura-btn-edge: var(--c-accent); --ura-btn-fill: var(--c-accent); background: color-mix(in oklab, #fff 6%, transparent); color: var(--c-accent-ink); }
+.t-btn.is-primary:hover { --ura-btn-fill: color-mix(in oklab, var(--c-accent), #fff 22%); background: color-mix(in oklab, #fff 6%, transparent); color: var(--c-accent-ink); }
+.t-btn.is-danger { color: var(--c-bad); }
+.t-btn.is-destructive, .t-btn.is-destructive:hover { --ura-btn-edge: var(--c-bad); --ura-btn-fill: var(--c-bad); background: color-mix(in oklab, #fff 6%, transparent); color: #fff; }
+.t-btn.is-ghost { background: none; }
+.t-btn.is-ghost:not(:hover)::before { opacity: 0; }
+.t-iconbtn { position: relative; border-radius: 0; }
+.t-iconbtn:hover { background: transparent; box-shadow: none; }
 .t-input, .t-select, .t-textarea, .t-swatch { border-radius: 0; border-color: var(--ura-hair); }
 .t-input:hover, .t-select:hover, .t-textarea:hover { border-color: var(--ura-silver); }
-.t-input:focus, .t-select:focus, .t-textarea:focus { border-color: var(--c-ink); box-shadow: none; }
-.t-switch i { border-radius: 0; background: transparent; border: 1px solid var(--ura-silver); }
-.t-switch i::after { border-radius: 0; background: var(--c-ink-2); box-shadow: none; }
-.t-switch input:checked + i { background: var(--c-accent); border-color: var(--c-accent); }
-.t-switch input:checked + i::after { background: var(--c-accent-ink); }
-.t-card { border-radius: 0; border-color: var(--ura-hair); }
+.t-input:focus, .t-select:focus, .t-textarea:focus { border-color: var(--ura-edge-ink); box-shadow: none; }
+.t-switch { padding: 4px; }
+.t-switch i { position: relative; width: 15px; height: 15px; border-radius: 0; background: none; border: 1px solid var(--c-ink-2); transform: rotate(45deg); }
+.t-switch i::after {
+  top: 3px; left: 3px; width: 7px; height: 7px; border-radius: 0; background: var(--ura-lit);
+  box-shadow: 0 0 6px color-mix(in oklab, var(--ura-lit) 70%, transparent); transform: scale(0); transition: transform var(--t-2) var(--ease);
+}
+.t-switch input:checked + i { background: none; border-color: var(--c-ink); }
+.t-switch input:checked + i::after { transform: scale(1); }
+.t-card { position: relative; border-radius: 0; border-color: transparent; }
 .t-chip { border-radius: 0; border: 1px solid currentColor; background: none; text-transform: uppercase; letter-spacing: .1em; font-size: 10px; }
 .t-badge { border-radius: 0; }
 .t-meter { border-radius: 0; height: 6px; background: none; border: 1px solid var(--ura-silver); }
 .t-meter > i { border-radius: 0; background: var(--c-ink); }
 .t-label { text-transform: uppercase; letter-spacing: var(--ura-track); }
-.t-title { font-family: var(--f-display); font-weight: 400; letter-spacing: .03em; }
+.t-title { font-family: var(--f-display); font-weight: 300; letter-spacing: .04em; }
 
-.tc-suggest, .tc-zoom { border-radius: 0; border: 1px solid var(--c-ink); }
+.tc-suggest, .tc-zoom { border-radius: 0; border: 1px solid transparent; }
 .tc-suggest-row { position: relative; border-radius: 0; }
 .tc-suggest-row.is-active { background: color-mix(in oklab, var(--c-ink) 9%, transparent); color: var(--c-ink); }
 .tc-suggest-row.is-active > * { color: inherit; }
 
-.tc-notice { border-radius: 0; background: var(--c-surface); color: var(--c-ink); border: 1px solid var(--c-ink); }
+.tc-notice { border-radius: 0; background: var(--c-surface); color: var(--c-ink); border: 1px solid transparent; }
 .tc-notice::before { content: var(--ura-cursor); font-size: 10px; }
 :root[data-o-cursor="off"] .tc-notice::before { content: none; }
 .tc-notice-action { border-radius: 0; background: var(--c-accent); color: var(--c-accent-ink); text-transform: uppercase; letter-spacing: .1em; font-size: 10px; }
@@ -199,61 +254,303 @@ body { letter-spacing: .01em; }
 
 :root[data-private] .tc-tabstrip { background: #000; }
 
-/* ----- New Tab page ----- */
+/* ----- New Tab page -----
+   Dressed as the title card and the pause menu of an old survival-horror game, from the frames he sent (28 Nov
+   2026: "Can you make the New Page to look like this? And use a gothic a bit organic font like survival horror
+   games? I think specimen has one?"): black, with dust lying on rings round the middle; the time in Specimen's
+   serif (Cormorant Garamond), spaced wide and softly lit, over a hairline that glows warm; the date under it in
+   Mincho; search, shortcuts and buttons framed like a worn game panel (his picture: brackets at the sides, thin worn
+   lines at the top and bottom); Customize's switches
+   are diamonds, lit when on, and its sliders a hairline with a diamond on it. The words are bone, the color of
+   Specimen's address bar (his words: "can it be a bit more beige or bone color instead of a bit red? Just a bit,
+   like specimen searchbar"). All of it is New Tab's own: the rest of Subculture is as it was. */
 
-body.nt #backdrop { background-image: radial-gradient(110% 80% at 50% 45%, transparent 50%, rgb(0 0 0 / .55)); }
-/* the seal pressed in the bottom left corner, the way a print is signed: a white stamp with 異 cut through it */
-body.nt .nt-deco-a {
-  display: block; left: 26px; bottom: 24px; width: 38px; height: 38px; border-radius: 5px;
-  background: color-mix(in oklab, var(--c-ink) 90%, transparent);
-  -webkit-mask: url("/shared/mark.svg") center / 76% auto no-repeat, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: url("/shared/mark.svg") center / 76% auto no-repeat, linear-gradient(#000 0 0);
-  mask-composite: exclude;
+body.nt {
+  --ura-bone: var(--c-ink);   /* the theme's letters: bone, Specimen's address bar figures (#e8e1ca), or white (option "white: on") */
+  --ura-bone-2: color-mix(in oklab, var(--ura-bone) 62%, var(--c-page));   /* quieter words */
+  --ura-glow: color-mix(in oklab, color-mix(in oklab, var(--ura-bone), #ff5a3c 42%) 55%, transparent);   /* the soft light round words: slightly red ("Bring back the glow slightly red") */
+  --ura-glow-far: color-mix(in oklab, #ff6446 24%, transparent);         /* and its far edge */
+  --ura-frame: color-mix(in oklab, var(--ura-bone) 34%, transparent);     /* the outline of a panel or a field */
+  --ura-line: color-mix(in oklab, var(--ura-edge-ink) 72%, transparent);  /* a button's frame: grey (his words, 28 Nov 2026: "Change the buttons outlines to be white, or a bit tone down like gray", then "don't make the frame outline strongly white, tone down a bit like A5A49F") */
+  --ura-line-on: var(--ura-edge-ink);                                     /* the same under the pointer or in use: A5A49F, never white */
+  --ura-plate: color-mix(in oklab, #fff 6%, transparent);                 /* the plate a button's frame lies on, the dust showing through */
+  --ura-fill: color-mix(in oklab, #050505 92%, transparent);              /* inside the frame: black */
+  --ura-lit: #e35b22;                                                     /* a diamond that is on */
+  --ura-mincho: "Shippori Mincho B1", "Yu Mincho", "YuMincho", "Cormorant Garamond", serif;
+  --text: var(--ura-bone);
+  --text-2: var(--ura-bone-2);
+  --nt-speck: color-mix(in oklab, var(--ura-bone) 88%, transparent);    /* falling dust: bone, */
+  --nt-speck-glow: color-mix(in oklab, #ff8a66 30%, transparent);       /* the few that catch the light lit a little red */
+  color: var(--ura-bone);
+  font-family: var(--ura-serif);
+  font-weight: 300;
 }
-/* the name written down the right edge, as on a poster */
+
+/* the ground: dust lying on rings round the middle, thicker towards the edges and the right (Shared\ura-dust.png:
+   white specks on nothing, 1600 x 900, made from numbers by a small script; nothing in it is traced or copied). A
+   picture of yours takes its place. */
+body.nt #backdrop {
+  background-image: url("/shared/ura-dust.png"), radial-gradient(120% 95% at 50% 50%, transparent 62%, rgb(0 0 0 / .3));
+  background-size: cover, auto; background-position: center; background-repeat: no-repeat;
+}
+body.nt #backdrop:not(.photo)::after { content: none; }
+
+/* the title card: the time, a hairline that glows under it, the date */
+body.nt #clock { display: flex; flex-direction: column; align-items: center; animation: none; }
+body.nt #time {
+  order: 0;
+  font: 300 clamp(50px, 4.6vw, 80px)/1.08 "Cormorant Garamond", "Shippori Mincho B1", "Yu Mincho", "YuMincho", serif;
+  letter-spacing: .24em; margin-right: -.24em;      /* the space after the last figure, given back */
+  font-variant-numeric: lining-nums;
+  text-shadow: 0 0 .1em var(--ura-glow), 0 0 .5em var(--ura-glow-far);
+  animation: ura-nt-in 1.1s .1s var(--ease) both;
+}
+body.nt #clock::before {
+  content: ""; order: 1; display: block; flex: none;
+  width: min(700px, 74vw); height: 15px; margin: 2px 0 4px;
+  background:
+    linear-gradient(90deg, transparent, color-mix(in oklab, var(--ura-bone), #fff 30%) 30% 70%, transparent) center / 100% 1px no-repeat,
+    radial-gradient(closest-side, rgb(255 132 96 / .40), rgb(255 110 76 / .10) 58%, transparent) center / 100% 100% no-repeat;
+  animation: ura-nt-line 1.3s var(--ease) both;
+}
+body.nt #date {
+  order: 2; margin: 0 -.32em 0 0;
+  font: 500 clamp(16px, 1.2vw, 21px)/1.5 var(--ura-mincho);
+  letter-spacing: .32em; text-transform: none;
+  color: var(--ura-bone);
+  text-shadow: 0 0 .35em var(--ura-glow), 0 0 1em var(--ura-glow-far);
+  animation: ura-nt-in 1.1s .45s var(--ease) both;
+}
+/* a date in the interface's language is in the serif */
+:root:not([data-o-clock="ja"]) body.nt #date { font: 300 clamp(18px, 1.35vw, 23px)/1.5 var(--ura-serif); letter-spacing: .16em; margin-right: -.16em; }
+@keyframes ura-nt-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ura-nt-line { from { opacity: 0; transform: scaleX(.15); } to { opacity: 1; transform: none; } }
+
+/* Framed like the worn panel of his picture, in place of the pointed ends (28 Nov 2026: "Replace the hex shapes
+   you made for the New tab"): a plate a little lighter than the ground, on it the worn frame (--ura-bracket) in the
+   outline's color, and inside it black. */
+body.nt :is(#search, .tile > a, .tile > .add, #customize, .btn) {
+  position: relative; isolation: isolate;
+  border: 0; border-radius: 0; background: var(--ura-plate); box-shadow: none; backdrop-filter: none; transform: none;
+}
+body.nt :is(#search, .tile > a, .tile > .add, #customize, .btn)::before,
+body.nt :is(#search, .tile > a, .tile > .add, #customize, .btn)::after {
+  content: ""; position: absolute; pointer-events: none;
+}
+body.nt :is(#search, .tile > a, .tile > .add, #customize, .btn)::before {   /* the frame */
+  inset: 0; z-index: -1; background: var(--ura-edge, var(--ura-line));
+  -webkit-mask-box-image-source: var(--ura-bracket); -webkit-mask-box-image-slice: 12; -webkit-mask-box-image-width: 12px; -webkit-mask-box-image-repeat: round;
+  transition: background-color var(--t-2) var(--ease);
+}
+body.nt :is(#search, .tile > a, .tile > .add, #customize, .btn)::after {    /* inside it */
+  inset: 4px; z-index: -2; background: var(--ura-inside, var(--ura-fill));
+  transition: background-color var(--t-2) var(--ease);
+}
+body.nt :is(.tile > a, .tile > .add, #customize, .btn):is(:hover, :focus-visible) {
+  --ura-edge: var(--ura-line-on);
+  outline: 0; box-shadow: none; background: var(--ura-plate); transform: none; filter: none;
+  color: var(--ura-bone); text-shadow: 0 0 .45em var(--ura-glow);
+}
+
+/* search: a long button to type in, a diamond at its start that lights while you type */
+body.nt #search { width: min(600px, calc(100vw - 48px)); height: 50px; gap: 2px; padding: 0 12px 0 14px; }
+body.nt #search:hover { --ura-edge: color-mix(in oklab, var(--ura-edge-ink) 86%, transparent); }
+body.nt #search:focus-within { --ura-edge: var(--ura-line-on); box-shadow: none; transform: none; }
+body.nt .nt-search-mark { display: grid; place-items: center; align-self: stretch; width: 22px; margin-right: 6px; color: var(--ura-bone-2); }
+body.nt .nt-search-mark::before {
+  content: ""; width: 8px; height: 8px; border: 1px solid currentColor; transform: rotate(45deg);
+  background: linear-gradient(var(--ura-lit) 0 0) center / 0 0 no-repeat;
+  transition: background-size var(--t-2) var(--ease), color var(--t-2) var(--ease);
+}
+body.nt #search:focus-within .nt-search-mark { color: var(--ura-bone); }
+body.nt #search:focus-within .nt-search-mark::before { background-size: 4px 4px; }
+body.nt #query { font: 300 20px/1 var(--ura-serif); letter-spacing: .08em; color: var(--ura-bone); }
+body.nt #query::placeholder { color: var(--ura-bone-2); letter-spacing: .14em; }
+body.nt #query::-webkit-search-cancel-button {   /* what clears it: a thin bone ✕ */
+  -webkit-appearance: none; appearance: none; width: 12px; height: 12px; margin: 0 6px 0 8px;
+  background:
+    linear-gradient(45deg, transparent calc(50% - .6px), var(--ura-bone-2) calc(50% - .6px) calc(50% + .6px), transparent calc(50% + .6px)),
+    linear-gradient(-45deg, transparent calc(50% - .6px), var(--ura-bone-2) calc(50% - .6px) calc(50% + .6px), transparent calc(50% + .6px));
+}
+body.nt #query::-webkit-search-cancel-button:hover { background:
+    linear-gradient(45deg, transparent calc(50% - .6px), var(--ura-bone) calc(50% - .6px) calc(50% + .6px), transparent calc(50% + .6px)),
+    linear-gradient(-45deg, transparent calc(50% - .6px), var(--ura-bone) calc(50% - .6px) calc(50% + .6px), transparent calc(50% + .6px)); }
+body.nt #go { width: 36px; height: 36px; border-radius: 0; background: none; color: var(--ura-bone-2); }
+body.nt #go:hover { transform: none; filter: none; background: none; color: var(--ura-bone); }
+body.nt #go:focus-visible { box-shadow: none; color: var(--ura-bone); }
+body.nt #go .i { width: 18px; height: 18px; stroke-width: 1.5; }
+
+/* shortcuts: a row of buttons as in the menu's key list, the site's icon before its name */
+body.nt #shortcuts { gap: 12px 14px; max-width: min(830px, calc(100vw - 32px)); }
+body.nt .tile { width: 190px; }
+body.nt .tile > a, body.nt .tile > .add {
+  flex-direction: row; justify-content: center; gap: 10px;
+  height: 40px; padding: 0 16px;
+  font: 300 16.5px/1 var(--ura-serif); letter-spacing: .06em; color: var(--ura-bone);
+}
+body.nt .tile > .add { color: var(--ura-bone-2); }
+body.nt .icon { flex: none; width: 18px; height: 18px; border: 0; border-radius: 0; background: none; overflow: visible; }
+body.nt .tile:hover .icon { transform: none; }
+body.nt .icon img { width: 16px; height: 16px; }
+body.nt .icon.monogram { background: none; color: inherit; font: 300 18px/1 var(--ura-serif); translate: 0 -2px; }   /* on the name's line */
+body.nt .add .icon { border: 0; color: inherit; }
+body.nt .add .icon .i { width: 14px; height: 14px; stroke-width: 1.4; }
+body.nt .name { max-width: 128px; }
+body.nt.has-image .name { text-shadow: none; }
+body.nt .tools { top: -10px; right: 16px; }
+body.nt .tools button { width: 20px; height: 20px; border-radius: 0; border-color: var(--ura-line); background: var(--c-page); color: var(--ura-bone-2); }
+body.nt .tools button:hover { transform: none; color: var(--ura-bone); border-color: var(--ura-line-on); }
+body.nt .tile.drop-target > a { --ura-edge: var(--ura-edge-ink); background: none; box-shadow: none; }
+
+/* the corner: Customize, a small button with its name only (its icon where there is no room for the name) */
+body.nt #customize { height: 36px; padding: 0 20px; font: 300 16px/1 var(--ura-serif); letter-spacing: .12em; text-transform: none; color: var(--ura-bone-2); }
+body.nt #customize .i { display: none; }
+@media (max-width: 640px) { body.nt #customize .i { display: block; } body.nt #customize { padding: 0 12px; } }
+
+/* Customize: the pause menu. A rule under its name, headings in the serif, switches as diamonds lit when on,
+   sliders as a hairline with a diamond on it. */
+body.nt #sheet { border-radius: 0; border: 1px solid var(--ura-frame); background: var(--c-page); color: var(--ura-bone); box-shadow: 0 24px 60px rgb(0 0 0 / .7); }
+body.nt #sheet header { margin-bottom: 4px; padding-bottom: 12px; box-shadow: 0 1px 0 color-mix(in oklab, var(--ura-bone) 60%, transparent); }
+body.nt #sheet h2 { font: 300 30px/1.1 var(--ura-serif); letter-spacing: .06em; }
+body.nt #sheet h3 { margin: 24px 0 8px; font: 300 22px/1.2 var(--ura-serif); letter-spacing: .07em; text-transform: none; color: var(--ura-bone); }
+body.nt :is(.switch, .slide) { font: 300 17.5px/1.3 var(--ura-serif); letter-spacing: .04em; }
+body.nt .hint { font: 300 15.5px/1.4 var(--ura-serif); letter-spacing: .02em; color: var(--ura-bone-2); }
+body.nt .round { border-radius: 0; color: var(--ura-bone-2); }
+body.nt .round:hover { background: none; color: var(--ura-bone); }
+body.nt .switch .track { width: 15px; height: 15px; margin: 0 6px 0 4px; border-radius: 0; border: 1px solid var(--ura-bone-2); background: none; transform: rotate(45deg); }
+body.nt .switch .track::after {
+  top: 3px; left: 3px; width: 7px; height: 7px; border-radius: 0; background: var(--ura-lit);
+  box-shadow: 0 0 6px color-mix(in oklab, var(--ura-lit) 70%, transparent); transform: scale(0);
+  transition: transform var(--t-2) var(--ease);
+}
+body.nt .switch input:checked + .track { background: none; border-color: var(--ura-bone); }
+body.nt .switch input:checked + .track::after { transform: scale(1); background: var(--ura-lit); }
+body.nt .switch input:focus-visible + .track { box-shadow: 0 0 0 3px color-mix(in oklab, var(--ura-bone) 30%, transparent); }
+.t-range { height: 20px; }
+.t-range::-webkit-slider-runnable-track { height: 1px; border-radius: 0; background: var(--c-ink-2); }
+.t-range::-webkit-slider-thumb {
+  width: 12px; height: 12px; margin-top: -5.5px; border-radius: 0;
+  border: 1px solid var(--c-ink); background: var(--c-page); box-shadow: none; transform: rotate(45deg);
+}
+.t-range:focus-visible::-webkit-slider-thumb { background: var(--ura-lit); }
+.t-range:disabled::-webkit-slider-thumb { border-color: var(--c-ink-2); }
+body.nt .pic .choose { outline-width: 1px; outline-offset: 3px; }
+body.nt .pic.selected .choose { outline-color: var(--ura-bone); }
+body.nt .pic .check { border-radius: 0; background: var(--ura-bone); color: var(--c-page); }
+body.nt .pic .label { font: 300 14px/1 var(--ura-serif); letter-spacing: .06em; color: var(--ura-bone); }
+body.nt .pic.add .choose { border: 1px dashed var(--ura-line); color: var(--ura-bone-2); font: 300 14.5px/1.2 var(--ura-serif); }
+body.nt .pic.add .choose:hover { border-color: var(--ura-line-on); color: var(--ura-bone); }
+body.nt .btn { height: 36px; padding: 0 22px; font: 300 16px/1 var(--ura-serif); letter-spacing: .1em; text-transform: none; color: var(--ura-bone); }
+body.nt .btn.go { padding: 0 16px 0 18px; }
+body.nt .btn.go .i.end { color: var(--ura-bone-2); }
+body.nt .btn.primary { --ura-edge: var(--ura-bone); --ura-inside: var(--ura-bone); color: var(--c-page); }
+body.nt .btn.primary:is(:hover, :focus-visible) { --ura-edge: var(--ura-bone); --ura-inside: color-mix(in oklab, var(--ura-bone), #fff 25%); color: var(--c-page); text-shadow: none; }
+
+/* the shortcut editor */
+body.nt dialog { border-radius: 0; border: 1px solid var(--ura-frame); background: var(--c-page); color: var(--ura-bone); }
+body.nt dialog h2 { font: 300 26px/1.2 var(--ura-serif); letter-spacing: .05em; }
+body.nt .field { font: 300 16px/1.3 var(--ura-serif); letter-spacing: .04em; color: var(--ura-bone-2); }
+body.nt .field input { border-radius: 0; border-color: var(--ura-frame); background: var(--c-field); color: var(--ura-bone); font: 300 18px/1 var(--ura-serif); letter-spacing: .03em; }
+body.nt .field input:focus { border-color: var(--ura-bone); box-shadow: none; }
+
+/* notices and the private window's note */
+body.nt #toast { border-radius: 0; border: 1px solid var(--ura-frame); background: var(--c-page); color: var(--ura-bone); font: 300 16.5px/1.2 var(--ura-serif); letter-spacing: .04em; }
+body.nt #toast-action { border-radius: 0; border: 1px solid var(--ura-line); background: none; color: var(--ura-bone); font: 300 15.5px/1 var(--ura-serif); letter-spacing: .1em; text-transform: none; }
+body.nt #toast-action:hover { border-color: var(--ura-line-on); }
+body.nt #private-badge { border-radius: 0; border-color: var(--ura-frame); background: var(--c-page); color: var(--ura-bone); font: 300 16px/1.2 var(--ura-serif); letter-spacing: .04em; }
+
+/* 異 in the bottom left corner, the way a print is signed: the kanji itself in bone, no stamp round it (his words,
+   28 Nov 2026: "On new tab invert Igyo logo and remove the tile"; it was a bone stamp with 異 cut through it) */
+body.nt .nt-deco-a {
+  display: block; left: 26px; bottom: 24px; width: 34px; height: 27px;
+  background: color-mix(in oklab, var(--ura-bone) 84%, transparent);
+  -webkit-mask: url("/shared/mark.svg") center / contain no-repeat;
+  mask: url("/shared/mark.svg") center / contain no-repeat;
+}
+/* the name written down the right edge, as on a poster, in the Mincho of the date */
 body.nt .nt-deco-b {
   display: block; right: 22px; top: 50%; transform: translateY(-50%);
-  writing-mode: vertical-rl; font: 700 11px/1 "Yu Gothic UI", "Yu Gothic", sans-serif; letter-spacing: .6em;
-  color: color-mix(in oklab, var(--c-ink) 34%, transparent);
+  writing-mode: vertical-rl; font: 500 12px/1 var(--ura-mincho); letter-spacing: .6em;
+  color: color-mix(in oklab, var(--ura-bone) 46%, transparent);
+  text-shadow: 0 0 3px var(--c-page), 0 0 6px var(--c-page), 0 0 10px var(--c-page);   /* lifted off the dust */
 }
 body.nt .nt-deco-b::before { content: "異形 — IGYO"; }
-/* The clock as Specimen draws it, large and thin, the date a label over it (his words, 27 Nov 2026: "can the clock
-   be gothic like Specimen?"); its kanji in Yu Mincho, the serif Windows has for Japanese. With the option "clock:
-   ja" (Subculture's) New Tab writes it as a Japanese phone does whatever the language, 18:59 under 11月27日 金曜日
-   ("Show the entire time as japanese phone does", then "18:59 (24-hour)"). */
-#clock { display: flex; flex-direction: column-reverse; align-items: center; }
-#time { font: 300 clamp(72px, 12vw, 128px)/.86 "Cormorant Garamond", "Yu Mincho", "YuMincho", serif; letter-spacing: -.02em; font-variant-numeric: lining-nums; }
-/* the part of the day, when the clock follows a language that writes one: 午前 or 午後 before the time in place of AM
-   or PM ("Put 午後 first"). The letters stay, out of sight, for screen readers, and the kanji are only drawn (the
-   empty text after "/" keeps them from being read out too). */
-#time .nt-period { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-#time[data-half]::before { margin-right: .2em; }
-#time[data-half="am"]::before { content: "午前" / ""; }
-#time[data-half="pm"]::before { content: "午後" / ""; }
-#date { margin: 0 0 16px; font: 500 12px/1.4 var(--f-ui); letter-spacing: .3em; text-transform: uppercase; color: var(--c-ink-2); }
-#search { border-radius: 0; border-color: var(--ura-silver); box-shadow: none; background: color-mix(in oklab, var(--c-page), #000 30%); }
-#search:focus-within { border-color: var(--c-ink); box-shadow: none; transform: none; }
-.nt-search-mark { display: grid; place-items: center; align-self: stretch; width: 30px; margin-right: 4px; color: var(--c-ink-2); font-size: 12px; }
-.nt-search-mark::before { content: var(--ura-cursor); }
-#search:focus-within .nt-search-mark { color: var(--c-ink); }
-#go { border-radius: 0; background: var(--c-accent); color: var(--c-accent-ink); }
-#go:hover { transform: none; background: color-mix(in oklab, var(--c-accent), var(--c-page) 14%); }
-.icon { border-radius: 0; border-color: var(--ura-hair); }
-.icon.monogram { background: var(--c-surface); color: var(--c-ink); font-family: var(--f-display); font-weight: 400; }
-:root[data-o-icons="mono"] .icon img { filter: grayscale(1) contrast(1.080) brightness(1.150); }
-.tile > a, .tile > .add { border-radius: 0; font-size: 10.500px; letter-spacing: .04em; }
-.tile > a:hover, .tile > .add:hover { backdrop-filter: none; background: transparent; box-shadow: inset 0 0 0 1px var(--ura-silver); }
-#customize { border-radius: 0; border-color: var(--ura-silver); box-shadow: none; font-size: 10px; text-transform: uppercase; letter-spacing: var(--ura-track); }
-#customize:hover { background: transparent; border-color: var(--c-ink); color: var(--c-ink); transform: none; }
-#sheet, dialog { border-radius: 0; border-color: var(--c-ink); }
-#sheet h2, dialog h2 { font-family: var(--f-display); font-weight: 400; letter-spacing: .03em; }
-.btn { border-radius: 0; border-color: var(--ura-silver); font-size: 11px; text-transform: uppercase; letter-spacing: var(--ura-track); }
-.btn:hover { background: transparent; border-color: var(--c-ink); }
-.btn.primary { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-accent-ink); }
-.switch .track { border-radius: 0; background: transparent; border: 1px solid var(--ura-silver); }
-.switch .track::after { border-radius: 0; background: var(--c-ink-2); box-shadow: none; }
-.switch input:checked + .track { background: var(--c-accent); border-color: var(--c-accent); }
-.switch input:checked + .track::after { background: var(--c-accent-ink); }
-#toast { border-radius: 0; background: var(--c-surface); color: var(--c-ink); border: 1px solid var(--c-ink); box-shadow: var(--shadow-2); }
-#toast-action { border-radius: 0; background: var(--c-accent); color: var(--c-accent-ink); text-transform: uppercase; letter-spacing: .1em; }
+/* The part of the day, when the clock follows a language that writes one: 午前 or 午後 before the time in place of AM
+   or PM (his words, 27 Nov 2026: "Can you change AM and PM with 午前 and 午後", then "Put 午後 first"). The letters
+   stay, out of sight, for screen readers, and the kanji are only drawn (the empty text after "/" keeps them from
+   being read out too). With the option "clock: ja" (Subculture's) New Tab writes the time as a Japanese phone does
+   whatever the language, 18:59 over 11月27日 金曜日 ("Show the entire time as japanese phone does", then "18:59
+   (24-hour)"), so there is no part of the day to write. */
+body.nt #time .nt-period { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+body.nt #time[data-half]::before { margin-right: .3em; }
+body.nt #time[data-half="am"]::before { content: "午前" / ""; }
+body.nt #time[data-half="pm"]::before { content: "午後" / ""; }
+:root[data-o-icons="mono"] body.nt .icon img { filter: grayscale(1) contrast(1.080) brightness(1.150); }
+
+
+/* ===== Survival, all of the browser =====
+   His words, 28 Nov 2026: "For Survival there are components missing to update, like Extensions, Extensions menu,
+   Menu, Select Profile window, All the Settings, tooltips, Preview windows", then "Bookmarks bar and hovers outlines
+   also are missing to be updated in Survival theme". So every page takes New Tab's look: its serif for the words
+   (one size up, as its letters are small for their size: font-size-adjust), bone letters (the theme's ink; the option
+   "white: on" makes them a toned-down white, his "Add a switch to change the bone beige text to tone down white
+   instead, call it just white"), the worn frame of his picture (--ura-bracket) round every menu, popup, card and
+   dialog and round what is under the pointer instead of a square outline, diamonds for switches and sliders, and
+   behind Settings and the profile picker the dust of New Tab, dimmed. */
+
+:root {
+  --f-ui: "Cormorant Garamond", "Yu Gothic UI", "Segoe UI", sans-serif;
+  --f-display: "Cormorant Garamond", "Shippori Mincho B1", "Yu Mincho", serif;
+  --ui-tips: own;   /* the pages draw their own tooltips (Shared\tips.js), in the frame */
+}
+body { font-size-adjust: .5; font-synthesis-weight: none; }
+body.nt, .tc-tab-title, .tc-omni-input, .tc-omni-display { font-size-adjust: none; }   /* (sized for the serif already) */
+:root[data-o-white="on"] {
+  --c-ink: #e4e4e0 !important; --c-ink-2: #a3a3a0 !important; --c-ink-3: #727270 !important;
+  --c-frame-ink: #e4e4e0 !important; --c-accent: #e4e4e0 !important;
+}
+
+/* panels: menus (the main one, the extensions', right-click ones, Settings'), the address bar's suggestions, the zoom
+   box, the tab's preview card, dialogs, notices, Settings' cards, the profile picker's profiles, tooltips */
+:is(.t-menu, .tc-suggest, .tc-zoom, .tc-card, .t-dialog, .tc-notice, .t-card, .pk-card, .t-tip) { border-color: transparent; border-radius: 0; }
+:is(.t-menu, .tc-suggest, .tc-zoom, .tc-card, .t-dialog, .tc-notice, .t-card, .pk-card, .t-tip)::after {
+  content: ""; position: absolute; inset: -1px; z-index: 1; pointer-events: none;
+  background: var(--ura-edge-ink);
+  -webkit-mask-box-image-source: var(--ura-bracket); -webkit-mask-box-image-slice: 12; -webkit-mask-box-image-width: 12px; -webkit-mask-box-image-repeat: round;
+}
+.t-tip { padding: 6px 13px; background: var(--c-surface); font-size: 13px; letter-spacing: .03em; }
+.tc-card { background: var(--c-surface); }
+.tc-card-shot, .tc-card-shot img { border-radius: 0; }
+.pk-card { border-radius: 0; background: var(--c-surface); }
+.pk-card:hover { background: color-mix(in oklab, var(--c-surface), var(--c-ink) 5%); }
+.pk-badge { border-radius: 0; }
+
+/* under the pointer, open, or chosen: the same frame, fainter, in place of a square outline (the tab on show and the
+   address bar in use have it full, above) */
+:is(.tc-tab:not(.is-active):hover, .tc-btn:hover, .tc-btn.is-open, .tc-bm:hover, .tc-bm.is-open, .tc-newtab:hover, .t-iconbtn:hover,
+    .tc-omnibox:not(.is-focused):hover, .st-nav-item:hover, .st-nav-item[aria-current="page"])::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: color-mix(in oklab, var(--ura-edge-ink) 62%, transparent);
+  -webkit-mask-box-image-source: var(--ura-bracket); -webkit-mask-box-image-slice: 12; -webkit-mask-box-image-width: 12px; -webkit-mask-box-image-repeat: round;
+}
+.st-nav-item[aria-current="page"]::after { background: var(--ura-edge-ink); }
+.tc-omnibox:not(.is-focused):hover::after { inset: -4px; }
+.st-nav-item { position: relative; border-radius: 0; }
+.st-nav-item:hover { background: transparent; }
+.st-nav-item[aria-current="page"] { background: var(--c-surface); box-shadow: none; }
+.st-nav-item[aria-current="page"] .i { color: var(--c-ink); }
+
+/* switches in menus: a small diamond, lit when on */
+.tc-menu-switch { border-radius: 0; background: none; border: 1px solid currentColor; width: 11px; height: 11px; transform: rotate(45deg); }
+.tc-menu-switch::after { border-radius: 0; inset: 2px; width: auto; height: auto; top: 2px; left: 2px; background: var(--ura-lit); transform: scale(0); box-shadow: none; }
+.tc-menu-switch.is-on { background: none; }
+.tc-menu-switch.is-on::after { transform: scale(1); }
+
+/* back, forward and reload: Survival's own drawings (Shared\icons.js): gothic arrows and the loading spiral */
+.i .i-ura { display: inline; }
+.i:has(> .i-ura) > :not(.i-ura) { display: none; }
+
+/* Settings and the profile picker lie on New Tab's dust, dimmed */
+body:has(> #st-app), body:has(> .pk) {
+  background: linear-gradient(rgb(11 11 11 / .55), rgb(11 11 11 / .55)), url("/shared/ura-dust.png") center / cover fixed, var(--c-page);
+}

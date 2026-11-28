@@ -565,6 +565,7 @@
 
   /* the card over a tab the mouse rests on (chrome.js): its title and site, a picture of its page, its memory */
   #overlays > .tc-cardwrap { position: absolute; pointer-events: none; }
+  #overlays > .t-tip { pointer-events: none; }   /* a tooltip the page draws (Shared/tips.js) never takes the pointer */
   .tc-card {
     position: relative; width: 260px; overflow: hidden;
     display: flex; flex-direction: column;

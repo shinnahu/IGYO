@@ -12,9 +12,12 @@
   // of theme then needs nothing redrawn.
   const ICONS = {
     // Back and forward: an arrow; under Specimen, IGYO Dark and IGYO Light a bare chevron.
-    back: '<g class="i-std i-arrow"><path d="M19 12H5M11 6l-6 6 6 6"/></g><g class="i-alt i-chevron"><path d="M14.5 7l-5 5 5 5"/></g>',
-    forward: '<g class="i-std i-arrow"><path d="M5 12h14M13 6l6 6-6 6"/></g><g class="i-alt i-chevron"><path d="M9.5 7l5 5-5 5"/></g>',
-    reload: '<path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/>',
+    // Under Survival (the Ura kit, .i-ura): a gothic arrow, a spearhead with swept barbs, a thin shaft and a pointed
+    // tail (his words, 28 Nov 2026: "back and next should be gothic arrows, reload can be a spiral"), and for reload the
+    // angular spiral its tabs turn while loading.
+    back: '<g class="i-std i-arrow"><path d="M19 12H5M11 6l-6 6 6 6"/></g><g class="i-alt i-chevron"><path d="M14.5 7l-5 5 5 5"/></g><g class="i-ura"><path class="fill" d="M2.6 12Q6.4 9.6 9.8 6.5Q8.7 9.3 8.9 11.25H17.6L19.4 10.1L21.6 12L19.4 13.9L17.6 12.75H8.9Q8.7 14.7 9.8 17.5Q6.4 14.4 2.6 12Z"/></g>',
+    forward: '<g class="i-std i-arrow"><path d="M5 12h14M13 6l6 6-6 6"/></g><g class="i-alt i-chevron"><path d="M9.5 7l5 5-5 5"/></g><g class="i-ura"><path class="fill" d="M21.4 12Q17.6 9.6 14.2 6.5Q15.3 9.3 15.1 11.25H6.4L4.6 10.1L2.4 12L4.6 13.9L6.4 12.75H15.1Q15.3 14.7 14.2 17.5Q17.6 14.4 21.4 12Z"/></g>',
+    reload: '<g class="i-turn"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></g><g class="i-ura"><path d="M3.78 6.24L14.21 2.97L20.48 10.87L15.77 18.86L7.45 17.43L5.98 9.97L11.74 6.39L16.46 10.02L14.93 14.92L10.64 15.12L9.35 11.89L11.37 10.19"/></g>',
     stop: '<path d="M6 6l12 12M18 6 6 18"/>',
     home: '<path d="M4 11l8-7 8 7M6 10v9h12v-9"/>',
     // Favourites: the classic star. Under the Specimen and Ura kits, IGYO's own mark instead (MARK above): dimmed for

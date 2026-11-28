@@ -97,8 +97,10 @@ current list from https://easylist.to/easylist/easylist.txt.
 
 ## Fonts
 
-Ten font families come with IGYO for its themes, in `Assets\Shared\fonts`: Averia Libre, Barlow Condensed, Barlow Semi
-Condensed, Cormorant Garamond, Fredoka, Google Sans Flex, JetBrains Mono, M PLUS 1, Mochiy Pop One and Saira. Each is under the SIL Open
-Font License, Version 1.1. Each family's licence text with its copyright notice is beside the font files
+Twelve font families come with IGYO for its themes, in `Assets\Shared\fonts`: Averia Libre, Barlow Condensed, Barlow Semi
+Condensed, Cormorant Garamond, Dela Gothic One, Fredoka, Google Sans Flex, JetBrains Mono, M PLUS 1, Mochiy Pop One, Saira
+and Shippori Mincho B1 (only the characters of a date and of the name 異形). Each is under the SIL Open
+Font License, Version 1.1. The setup program carries Cormorant Garamond Light too, as a TrueType file made from
+the same WOFF2 file (`src\Setup\Fonts`, with its licence text and a note on how it was made). Each family's licence text with its copyright notice is beside the font files
 (`LICENSE-<family>.txt`), and `README.txt` in that folder lists every file with where it came from and its
 SHA-256.

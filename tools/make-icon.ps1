@@ -3,7 +3,11 @@
 # stamp); -GlyphOut writes the spark's outline for a 24 x 24 icon grid, as the path data Assets\Shared\icons.js holds
 # for the favourites icon of the Specimen and Ura kits (that icon keeps the star).
 # The defaults draw the icon IGYO ships with, the same in every frame.
-#   -Shape            seal (the mark now), spark, thorns, ball or star (the marks before it, see below)
+#   -Shape            kanji (the app's icon now), seal, spark, thorns, ball or star (the marks before it, see below)
+# The kanji (28 Nov 2026, his "Update the app logo" with a picture of New Tab's 異 in bone and no tile, after "On new
+# tab invert Igyo logo and remove the tile"): the seal's 異 by itself, on nothing, as large as fits (-KanjiFill of the
+# icon's width), in -Ink (New Tab's bone, #E8E1CA, unless given), with -Edge round it when given.
+#   -KanjiFill        how much of the icon's width the kanji fills (0.94)
 # The seal (27 Nov 2026, his "I like 異 seal ... Leave the same one in the book", made with the make-logo skill): 異,
 # the first kanji of 異形 (IGYO), in Dela Gothic One, carved out of a stamp that fills the icon box, its corners round
 # by 36.57 of 256 (73.14 on the 512 canvas). -Tile is the stamp's color (#0B0B0B unless given), -Ink the kanji's
@@ -43,7 +47,7 @@ param([Parameter(Mandatory)][string]$OutFile, [string]$PngOut, [int]$PngSize = 2
       [double]$MidScale = 0.9, [string]$Tile = '', [string]$Tile2 = '', [string]$TileMid = '', [string]$Stops = '', [string]$Ink = '', [string]$Edge = '', [double]$EdgePx = 0.9,
       [double]$SmallBold = 2.6,
       [double]$SmallPinch = 0.7, [int]$StubsFrom = 64, [string]$Rim = '', [double]$RimWidth = 16,
-      [ValidateSet('seal', 'spark', 'thorns', 'ball', 'star')][string]$Shape = 'seal', [double]$Spikes = 1, [double[]]$BallFill = @(0.92, 0.88, 0.8, 0.74),
+      [ValidateSet('kanji', 'seal', 'spark', 'thorns', 'ball', 'star')][string]$Shape = 'seal', [double]$KanjiFill = 0.94, [double]$Spikes = 1, [double[]]$BallFill = @(0.92, 0.88, 0.8, 0.74),
       [double[]]$ThornFill = @(0.86, 0.82, 0.8, 0.78),
       [string]$GlyphOut)
 Add-Type -AssemblyName System.Drawing
@@ -56,6 +60,8 @@ if ($Stops) {
   for ($i = 1; $i -lt $stopList.Count; $i++) { if ($stopList[$i].At -lt $stopList[$i - 1].At) { throw '-Stops must go from the top down' } }
   $Tile = $stopList[0].Color; $Tile2 = $stopList[-1].Color
 }
+if ($Shape -eq 'kanji' -and -not $Tile -and -not $Tile2) { $Tile = 'none' }
+if ($Shape -eq 'kanji' -and -not $Ink) { $Ink = '#E8E1CA' }
 if ($Shape -eq 'seal' -and -not $Tile -and -not $Tile2) { $Tile = '#0B0B0B' }
 if ($Shape -eq 'spark' -and -not $Tile -and -not $Tile2) { $Tile = '#595B6B'; $Tile2 = '#222328' }
 if (-not $Tile) { $Tile = if ($Shape -eq 'thorns') { '#16171B' } else { '#C5F135' } }
@@ -569,7 +575,19 @@ function New-IconBitmap([int]$size) {
 
   # The mark, in -Ink (#16171B by default), larger in the small frames, where every pixel counts
   $inkBrush = New-Object System.Drawing.SolidBrush -ArgumentList ([System.Drawing.ColorTranslator]::FromHtml($Ink))
-  if ($Shape -eq 'seal') {
+  if ($Shape -eq 'kanji') {
+    # 異 by itself, as large as fits, in the middle (its own box on the 256 one: 30.48, 51.32, 195.04 x 153.3)
+    $s = $n * $KanjiFill / 195.04
+    $kanji = [IGYOSeal]::ToPath($s, ($n - 195.04 * $s) / 2 - 30.48 * $s, ($n - 153.3 * $s) / 2 - 51.32 * $s)
+    if ($Edge) {
+      # the same width in every frame, in the frame's own pixels (drawn here at four times the size)
+      $pen = New-Object System.Drawing.Pen -ArgumentList ([System.Drawing.ColorTranslator]::FromHtml($Edge)), ($EdgePx * 4 * 2)
+      $pen.LineJoin = [System.Drawing.Drawing2D.LineJoin]::Round
+      $g.DrawPath($pen, $kanji)
+      $pen.Dispose()
+    }
+    $g.FillPath($inkBrush, $kanji)
+  } elseif ($Shape -eq 'seal') {
     # the kanji where the stamp's box puts it, in every frame
     $g.FillPath($inkBrush, [IGYOSeal]::ToPath($n / 256.0, 0, 0))
   } elseif ($Shape -eq 'spark') {
@@ -646,10 +664,10 @@ if ($PngOut) {
   $logo.Dispose()
 }
 if ($SvgOut) {
-  $d = if ($Shape -eq 'seal') { [IGYOSeal]::SvgPathData() } elseif ($Shape -eq 'spark') { [IGYOSpark]::SvgPathData() } elseif ($Shape -eq 'thorns') { [IGYOThorns]::SvgPathData() } elseif ($Shape -eq 'ball') { [IGYOBall]::SvgPathData($Spikes) } else { [IGYOMark]::SvgPathData() }
+  $d = if ($Shape -in 'seal', 'kanji') { [IGYOSeal]::SvgPathData() } elseif ($Shape -eq 'spark') { [IGYOSpark]::SvgPathData() } elseif ($Shape -eq 'thorns') { [IGYOThorns]::SvgPathData() } elseif ($Shape -eq 'ball') { [IGYOBall]::SvgPathData($Spikes) } else { [IGYOMark]::SvgPathData() }
   # the seal's kanji and his star: each on its own box
-  $box = if ($Shape -eq 'seal') { [IGYOSeal]::KanjiBox } elseif ($Shape -eq 'spark') { '28.57 26.67 198.89 202.64' } else { '0 0 512 512' }
-  $rule = if ($Shape -eq 'seal') { ' fill-rule="evenodd"' } else { '' }   # the kanji's counters stay open
+  $box = if ($Shape -in 'seal', 'kanji') { [IGYOSeal]::KanjiBox } elseif ($Shape -eq 'spark') { '28.57 26.67 198.89 202.64' } else { '0 0 512 512' }
+  $rule = if ($Shape -in 'seal', 'kanji') { ' fill-rule="evenodd"' } else { '' }   # the kanji's counters stay open
   $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + $box + '"><path fill="' + $SvgColor + '"' + $rule + ' d="' + $d + '"/></svg>'
   [System.IO.File]::WriteAllText($SvgOut, $svg, (New-Object System.Text.UTF8Encoding $false))
 }

@@ -10,7 +10,7 @@
     <RootNamespace>IGYOSetup</RootNamespace>
     <ApplicationIcon>..\IGYO\Assets\app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.0.14</Version>
+    <Version>1.0.15</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Product>IGYO Setup</Product>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -29,6 +29,9 @@
     <Compile Include="..\Shared\InstallInfo.cs" Link="InstallInfo.cs" />
     <Compile Include="..\Shared\BrowserRegistration.cs" Link="BrowserRegistration.cs" />
     <EmbeddedResource Include="$(PayloadZip)" LogicalName="payload.zip" />
+    <!-- New Tab's look: its serif (made from the browser's own WOFF2 file, see Fonts\README.txt) and its dust. -->
+    <EmbeddedResource Include="Fonts\cormorant-garamond-latin-300-normal.ttf" LogicalName="cormorant.ttf" />
+    <EmbeddedResource Include="..\IGYO\Assets\Shared\ura-dust.png" LogicalName="ura-dust.png" />
   </ItemGroup>
 
   <ItemGroup>
