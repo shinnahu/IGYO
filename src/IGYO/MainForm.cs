@@ -222,6 +222,7 @@ namespace IGYO
             {
                 Tabs = open.Select(t => t.Url).ToList(),
                 Titles = open.Select(t => t.Title).ToList(),
+                Awake = open.Any(t => t.KeepAwake) ? open.Select((t, i) => t.KeepAwake ? i : -1).Where(i => i >= 0).ToList() : null,
                 Active = Math.Max(0, open.IndexOf(current)),
                 Maximized = fullScreen ? stateBeforeFullScreen == FormWindowState.Maximized : WindowState == FormWindowState.Maximized,
             };
@@ -1087,7 +1088,9 @@ namespace IGYO
                 for (int i = 0; i < session.Tabs.Count; i++)
                 {
                     var title = session.Titles != null && i < session.Titles.Count ? session.Titles[i] : null;
-                    tabs.Add(CreateTab(session.Tabs[i], title));   // restored tabs load only when you open them
+                    var restored = CreateTab(session.Tabs[i], title);   // restored tabs load only when you open them
+                    restored.KeepAwake = session.Awake != null && session.Awake.Contains(i);
+                    tabs.Add(restored);
                 }
                 if (urls.Count == 0)
                 {
@@ -1354,7 +1357,7 @@ namespace IGYO
                 var shown = current;
                 if (WindowState == FormWindowState.Minimized && Settings.SleepWhenMinimized && !sleptWhileMinimized && shown != null
                     && (now - minimizedAt).TotalSeconds >= Settings.MinimizedSleepSeconds
-                    && !shown.IsPlayingAudio && !shown.OnAwakeList && !await shown.CheckInUseAsync()
+                    && !shown.IsPlayingAudio && !shown.NeverSleeps && !await shown.CheckInUseAsync()
                     && WindowState == FormWindowState.Minimized && !sleptWhileMinimized && shown == current)
                 {
                     sleptWhileMinimized = true;
@@ -1371,7 +1374,7 @@ namespace IGYO
                         if (!await tab.CheckInUseAsync() && tab != current && tabs.Contains(tab)) tab.Hide();
                         continue;
                     }
-                    if (tab.IsPlayingAudio || tab.OnAwakeList) continue;
+                    if (tab.IsPlayingAudio || tab.NeverSleeps) continue;
                     var idle = (now - tab.HiddenSince).TotalMinutes;
                     bool unload = Settings.UnloadAfterMinutes > 0 && idle >= Settings.UnloadAfterMinutes;
                     bool sleep = !unload && Settings.SleepAfterMinutes > 0 && tab.State == TabState.Live && idle >= Settings.SleepAfterMinutes
@@ -1392,7 +1395,7 @@ namespace IGYO
                     {
                         ["title"] = t.Title, ["url"] = t.Url, ["state"] = t.State.ToString(), ["current"] = t == current,
                         ["visible"] = t.View?.Visible ?? false, ["suspended"] = t.Core?.IsSuspended ?? false, ["sleep"] = t.LastSleepResult,
-                        ["call"] = t.InCall, ["pip"] = t.InPictureInPicture, ["audio"] = t.IsPlayingAudio, ["listed"] = t.OnAwakeList,
+                        ["call"] = t.InCall, ["pip"] = t.InPictureInPicture, ["audio"] = t.IsPlayingAudio, ["listed"] = t.OnAwakeList, ["kept"] = t.KeepAwake,
                     }).ToArray()));
                 }
                 catch { }
@@ -1546,6 +1549,7 @@ namespace IGYO
                 ["loading"] = t.IsLoading,
                 ["audio"] = t.IsPlayingAudio,
                 ["state"] = t == current || t.State == TabState.Live ? "live" : t.State == TabState.Sleeping ? "asleep" : "unloaded",
+                ["awake"] = t.KeepAwake,   // marked "Do not put to sleep" (the tab's menu)
             }).ToList(),
         };
 
@@ -2034,7 +2038,7 @@ namespace IGYO
             : tab.InCall ? "Call"
             : tab.InPictureInPicture ? "Floating"
             : tab.IsPlayingAudio ? "Sound"
-            : tab.OnAwakeList ? "Kept"
+            : tab.NeverSleeps ? "Kept"
             : "Open";
 
         // Its name, and the color of its circle: the circle before the name shows the colors it can have.

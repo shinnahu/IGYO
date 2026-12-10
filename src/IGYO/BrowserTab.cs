@@ -382,11 +382,14 @@ namespace IGYO
         // A tab in the background is put to sleep and later unloaded (MainForm.Housekeeping), but not while it plays
         // sound, floats a video or a window of its own in picture in picture, is in a call (it holds the camera, the
         // microphone or the screen, or plays a call's voices or pictures), or is on a site of Settings > Memory
-        // saver's list. Whether it floats something or is in a call is asked of the page when the tab is left, before
-        // anything is done to it, and every round while it is so (see PageTools.InUseScript).
+        // saver's list, or marked "Do not put to sleep" itself (the tab's menu; kept with the session). Whether it floats
+        // something or is in a call is asked of the page when the tab is left, before anything is done to it, and every
+        // round while it is so (see PageTools.InUseScript).
         public bool InPictureInPicture { get; private set; }
         public bool InCall { get; private set; }
         public bool OnAwakeList => AwakeSites.Covers(owner.App.Settings.AwakeSites, Url);
+        public bool KeepAwake { get; set; }                     // this tab, whatever its site
+        public bool NeverSleeps => KeepAwake || OnAwakeList;
         public DateTime LastSleepTry { get; private set; } = DateTime.MinValue;
 
         // Asks the page and every frame in it. True when it floats something or is in a call, and also when the page

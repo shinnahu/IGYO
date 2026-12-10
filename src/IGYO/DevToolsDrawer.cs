@@ -96,13 +96,34 @@ namespace IGYO
         }
     }
 
+    // What the docked DevTools window sits in. Windows tells it when a mouse button goes down in that window (the
+    // window is its child), and it passes that on: Pressed.
+    sealed class DockHost : Panel
+    {
+        const int WM_PARENTNOTIFY = 0x0210, WM_LBUTTONDOWN = 0x0201, WM_RBUTTONDOWN = 0x0204, WM_MBUTTONDOWN = 0x0207,
+            WM_XBUTTONDOWN = 0x020B, WM_POINTERDOWN = 0x0246;
+
+        public event Action Pressed;
+
+        protected override void WndProc(ref Message m)
+        {
+            if (m.Msg == WM_PARENTNOTIFY)
+            {
+                int what = (int)(m.WParam.ToInt64() & 0xFFFF);
+                if (what == WM_LBUTTONDOWN || what == WM_RBUTTONDOWN || what == WM_MBUTTONDOWN || what == WM_XBUTTONDOWN || what == WM_POINTERDOWN)
+                    Pressed?.Invoke();
+            }
+            base.WndProc(ref m);
+        }
+    }
+
     // The engine opens DevTools as a window of its own. This drawer takes that window in and docks it
     // under the page (or beside it), one DevTools per tab, and gives it back as a floating window on "Pop out".
     sealed class DevToolsDrawer : Panel
     {
         readonly MainForm owner;
         readonly Panel header = new SmoothPanel();
-        readonly Panel host = new Panel();
+        readonly DockHost host = new DockHost();
         readonly Label title = new Label();
         readonly GlyphButton side, popOut, close;
         readonly Timer finder = new Timer { Interval = 60 };
@@ -151,6 +172,7 @@ namespace IGYO
             header.Layout += (s, e) => LayoutHeader();
             host.Dock = DockStyle.Fill;
             host.Resize += (s, e) => FitWindow();
+            host.Pressed += FocusDocked;
             Controls.Add(host);
             Controls.Add(header);
             finder.Tick += (s, e) => LookForWindow();
@@ -280,6 +302,30 @@ namespace IGYO
             uint flags = SWP_NOZORDER | SWP_NOACTIVATE | (d.Fitted ? 0 : SWP_FRAMECHANGED);
             d.Fitted = true;
             SetWindowPos(d.Window, IntPtr.Zero, 0, -d.Caption, Math.Max(1, size.Width), Math.Max(1, size.Height + d.Caption), flags);
+        }
+
+        // A click in the docked DevTools gives them the keyboard. Windows moves the keyboard to a child window only when
+        // the window takes it, and the engine's window doesn't: it waits to be activated, as the window of its own it was
+        // made to be. So the keys went on to the window that had them, the page: element.style opened for typing but got
+        // none of it (10 Dec 2026). Done again once the click is over: when IGYO was not the window in front, the click
+        // also brings it to the front, and that gives the keyboard back to what had it in IGYO.
+        void FocusDocked()
+        {
+            if (showing == null || !docked.TryGetValue(showing, out var d) || !IsWindow(d.Window)) return;
+            var window = d.Window;
+            if (!HoldsKeyboard(window)) SetFocus(window);
+            BeginInvoke(new Action(() =>
+            {
+                if (showing != null && docked.TryGetValue(showing, out var now) && now.Window == window && IsWindow(window) && !HoldsKeyboard(window))
+                    SetFocus(window);
+            }));
+        }
+
+        // Whether the keyboard is with the window or with a window inside it.
+        static bool HoldsKeyboard(IntPtr window)
+        {
+            var focus = GetFocus();
+            return focus != IntPtr.Zero && (focus == window || IsChild(window, focus));
         }
 
         // Asks the window where its own title bar ends: the first row, from the top, that is page rather than frame.
@@ -422,6 +468,9 @@ namespace IGYO
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetClassName(IntPtr hwnd, StringBuilder text, int max);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr hwnd, StringBuilder text, int max);
         [DllImport("user32.dll")] static extern bool IsWindow(IntPtr hwnd);
+        [DllImport("user32.dll")] static extern bool IsChild(IntPtr parent, IntPtr hwnd);
+        [DllImport("user32.dll")] static extern IntPtr GetFocus();
+        [DllImport("user32.dll")] static extern IntPtr SetFocus(IntPtr hwnd);
         [DllImport("user32.dll")] static extern IntPtr SetParent(IntPtr child, IntPtr parent);
         [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")] static extern IntPtr GetWindowLongPtr(IntPtr hwnd, int index);
         [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")] static extern IntPtr SetWindowLongPtr(IntPtr hwnd, int index, IntPtr value);

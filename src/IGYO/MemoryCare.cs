@@ -111,7 +111,7 @@ namespace IGYO
                     if (tab.Core == null) continue;
                     uint frame;
                     try { frame = tab.Core.FrameId; } catch { continue; }
-                    bool hidden = !window.IsShowing(tab) && !tab.IsPlayingAudio && !tab.InPictureInPicture && !tab.InCall && !tab.OnAwakeList;
+                    bool hidden = !window.IsShowing(tab) && !tab.IsPlayingAudio && !tab.InPictureInPicture && !tab.InCall && !tab.NeverSleeps;
                     if (!hidden) keep.Add(frame);
                     else if (tab.MemoryReleased) continue;
                     else if (tab.State == TabState.Live && (DateTime.Now - tab.HiddenSince).TotalSeconds >= HiddenSeconds) due.Add(tab);

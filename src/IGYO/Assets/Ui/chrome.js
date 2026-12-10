@@ -808,6 +808,8 @@
         { sep: true },
         { label: tr('Reload'), keys: 'Ctrl+R', icon: 'reload', run: () => Host.cmd('reloadTab', { id }) },
         { label: tr('Duplicate'), icon: 'copy', disabled: !t.url, run: () => Host.cmd('duplicateTab', { id }) },
+        // never put to sleep or unloaded in the background, whatever its site (the app keeps the mark with the session)
+        { label: tr('Do not put to sleep'), icon: 'leaf', checked: !!t.awake, run: () => Host.cmd('keepTabAwake', { id, on: !t.awake }) },
         { sep: true },
         { label: tr('Close'), keys: 'Ctrl+W', icon: 'close', run: () => Host.cmd('closeTab', { id }) },
         { label: tr('Close other tabs'), disabled: S.tabs.length < 2, run: () => Host.cmd('closeOtherTabs', { id }) },

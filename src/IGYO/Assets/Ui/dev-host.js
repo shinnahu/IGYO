@@ -181,6 +181,7 @@
           pushTabs(); pushNav();
         }
         break;
+      case 'keepTabAwake': if (tab) { tab.awake = !!m.on; pushTabs(); } break;
       case 'duplicateTab': if (tab) { state.tabs.splice(state.tabs.indexOf(tab) + 1, 0, Object.assign({}, tab, { id: ++seq })); state.active = seq; pushTabs(); pushNav(); } break;
       case 'go': {
         const t = current();

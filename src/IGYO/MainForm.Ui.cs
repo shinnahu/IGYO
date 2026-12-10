@@ -142,6 +142,16 @@ namespace IGYO
                     if (tab?.Core != null) tab.Core.Reload();
                     else if (tab != null) Select(tab);
                     break;
+                // "Do not put to sleep" in the tab's menu. Marked while asleep, it wakes where it is (an unloaded one
+                // loads when it is opened, as always).
+                case "keepTabAwake":
+                    if (tab != null)
+                    {
+                        tab.KeepAwake = Flag(m, "on");
+                        if (tab.KeepAwake && tab.State == TabState.Sleeping) tab.Wake();
+                        MarkDirty(tabs: true);
+                    }
+                    break;
                 case "closeOtherTabs": if (tab != null) CloseTabs(tabs.Where(t => t != tab)); break;
                 case "closeTabsToRight": if (tab != null) CloseTabs(tabs.Skip(tabs.IndexOf(tab) + 1)); break;
                 case "reopenTab": ReopenClosedTab(); break;

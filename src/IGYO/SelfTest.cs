@@ -158,12 +158,17 @@ namespace IGYO
             const string sessionProfile = "selftest-windows";
             try
             {
-                Session.Together(W("https://example.com/"), new[] { (now, W("https://newtab.tacit/", "https://example.org/")) }, now).Save(sessionProfile);
+                var other = W("https://newtab.tacit/", "https://example.org/");
+                other.Awake = new List<int> { 1 };   // its second tab marked "Do not put to sleep"
+                Session.Together(W("https://example.com/"), new[] { (now, other) }, now).Save(sessionProfile);
                 var back = Session.Load(sessionProfile);
                 Check("windows: every window is saved and read back, with earlier addresses brought up to date in each",
                     back?.Tabs?.FirstOrDefault() == "https://example.com/" && back.Others?.Count == 1 && back.Others[0].Tabs.Count == 2 &&
                     back.Others[0].Tabs[0] == NewTabPage.Url && back.Others[0].Others == null,
                     back == null ? "nothing read" : string.Join(" | ", back.Tabs) + " / " + string.Join(" | ", back.Others?.SelectMany(o => o.Tabs) ?? new string[0]));
+                Check("windows: the tabs marked \"Do not put to sleep\" are kept with each window, and a window without any has none",
+                    back?.Awake == null && back?.Others?.Count == 1 && back.Others[0].Awake != null && string.Join(",", back.Others[0].Awake) == "1",
+                    back == null ? "nothing read" : (back.Awake == null ? "-" : string.Join(",", back.Awake)) + " / " + (back.Others?.FirstOrDefault()?.Awake == null ? "-" : string.Join(",", back.Others[0].Awake)));
             }
             finally
             {

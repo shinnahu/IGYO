@@ -231,6 +231,7 @@ namespace IGYO
     {
         public List<string> Tabs { get; set; } = new List<string>();
         public List<string> Titles { get; set; } = new List<string>();
+        public List<int> Awake { get; set; }   // the places in Tabs of the tabs marked "Do not put to sleep" (none: null)
         public int Active { get; set; }
         public int[] Bounds { get; set; }
         public bool Maximized { get; set; }

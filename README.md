@@ -111,7 +111,7 @@ Default apps, where you choose it. Uninstalling takes IGYO off that list.
 | Address bar | Addresses open, anything else is searched with the search engine you chose. The engine's own pages can be typed as well (`edge://history`); `edge://settings`, which the engine does not have in an app like this one, opens IGYO's Settings. |
 | Google suggestions | On by default; Settings > Search and new tabs turns them off. Shows Google's predictions (searches and popular sites) under the address bar; your bookmarks and history don't show up there. What you type is sent to Google as you type, without your cookies; addresses, file paths and long pastes are never sent, and private windows never send anything. Up/Down to choose, Enter to go, Esc to close. |
 | New Tab page | Clock, a search box, and shortcuts you can add, edit, remove with Undo and drag to reorder. Customize: your own pictures as the background (one, or a different one with every new tab) and how out of focus they are (Blur, in every look), show or hide the clock and shortcuts, the clock's size, and a Themes button that opens Settings at Themes. Private windows show it without changing anything. |
-| Tabs and windows | The window has no Windows title bar: tabs sit at the top with the window's own buttons. Drag a tab to reorder it: as in Chrome, it changes places with the tab beside it once it is halfway over it, and it can be dragged past the last tab into the strip's empty room. Drag a tab out of the tab strip and it is a window of its own at once, which follows the mouse until you let go; over the tab strip of another window of the same profile it goes into that window instead, and Esc puts it back where it was. A window's only tab moves its window, and joins another window's strip the same way. With tabs kept between starts, the next start brings back the window closed last, together with the ones closed within a minute before it. Resting the mouse on a tab shows a card with its title, its site, a picture of the page (for a tab that is not on show) and the memory its page uses. Right-click a tab for Duplicate, Close others and more, middle-click to close; a closed tab shrinks away where it stood while the tabs after it close up. New window (Ctrl+N), reopen closed tab (Ctrl+Shift+T). Search tabs (Ctrl+Shift+A, or a click on the mark at the start of the strip where the look shows one: Survival's gothic cross, Protocol's name block), as in Chrome: a box to type in over the open tabs of every window of the profile, the one used last first, and the tabs closed lately in the window, each with its site and how long ago; Enter or a click goes to the tab or opens the closed one again, and an open tab's ✕ closes it. A link or a bookmark opened with the middle mouse button, or with Ctrl held, opens in a new tab behind the one you are on (with Shift held as well, IGYO goes to it), and so does **Open image in new tab** in a picture's right-click menu; Settings > Search and new tabs can make IGYO go to such tabs at once. Started by a link from another program, IGYO reopens last time's tabs and opens the link as one more tab; while IGYO is open, the link goes to the open IGYO instead (see Default browser). With the window maximized, the mouse thrown against the screen's edge still reaches what stands there, as in other browsers. The pointer at the very top of the screen over a tab lights that tab up, and a press there acts on it (choose, drag, middle-click to close, right-click for its menu); over the + it lights the + up, and a click there opens a tab. A click at the far left of the toolbar presses Back, one at the far right opens the main menu. Menus work from the keyboard too (arrows, Enter, Esc; Alt+F opens the main menu). |
+| Tabs and windows | The window has no Windows title bar: tabs sit at the top with the window's own buttons. Drag a tab to reorder it: as in Chrome, it changes places with the tab beside it once it is halfway over it, and it can be dragged past the last tab into the strip's empty room. Drag a tab out of the tab strip and it is a window of its own at once, which follows the mouse until you let go; over the tab strip of another window of the same profile it goes into that window instead, and Esc puts it back where it was. A window's only tab moves its window, and joins another window's strip the same way. With tabs kept between starts, the next start brings back the window closed last, together with the ones closed within a minute before it. Resting the mouse on a tab shows a card with its title, its site, a picture of the page (for a tab that is not on show) and the memory its page uses. Right-click a tab for Duplicate, Do not put to sleep, Close others and more, middle-click to close; a closed tab shrinks away where it stood while the tabs after it close up. New window (Ctrl+N), reopen closed tab (Ctrl+Shift+T). Search tabs (Ctrl+Shift+A, or a click on the mark at the start of the strip where the look shows one: Survival's gothic cross, Protocol's name block), as in Chrome: a box to type in over the open tabs of every window of the profile, the one used last first, and the tabs closed lately in the window, each with its site and how long ago; Enter or a click goes to the tab or opens the closed one again, and an open tab's ✕ closes it. A link or a bookmark opened with the middle mouse button, or with Ctrl held, opens in a new tab behind the one you are on (with Shift held as well, IGYO goes to it), and so does **Open image in new tab** in a picture's right-click menu; Settings > Search and new tabs can make IGYO go to such tabs at once. Started by a link from another program, IGYO reopens last time's tabs and opens the link as one more tab; while IGYO is open, the link goes to the open IGYO instead (see Default browser). With the window maximized, the mouse thrown against the screen's edge still reaches what stands there, as in other browsers. The pointer at the very top of the screen over a tab lights that tab up, and a press there acts on it (choose, drag, middle-click to close, right-click for its menu); over the + it lights the + up, and a click there opens a tab. A click at the far left of the toolbar presses Back, one at the far right opens the main menu. Menus work from the keyboard too (arrows, Enter, Esc; Alt+F opens the main menu). |
 | Default browser | Setup lists IGYO with Windows as a browser for `http` and `https` links and for page files (`.htm`, `.html`, `.shtml`, `.xht`, `.xhtml`); the choice is made in Windows' own settings, which Settings > Default browser opens at IGYO's page. One IGYO runs for a data folder: a link another program opens while IGYO is open goes to it, as a new tab at the end of the window used last, which comes to the front, and IGYO started again without a link opens a new window there, as Ctrl+N does. If IGYO is closing at that moment, the new start waits for it to end and then starts by itself. Windows starts IGYO for a link as `IGYO.exe --single-argument <link>`: everything after that switch is the one address, so a link written to look like switches (`… --uninstall`) is only ever opened as an address. |
 | Private window | Ctrl+Shift+N. Nothing is kept after you close it, and passwords are never saved. |
 | Profiles | Each profile has its own sign-ins, cookies, history, passwords, bookmarks, tabs, New Tab page, and theme and accent color (Settings > Appearance in one of its windows; a profile that never chose an accent has IGYO's own, the color picked in setup), in its own window, with any picture you like as its picture, or a circle with its first letter in the color you choose. Adding a profile (from the profile menu, or Settings > Profiles) shows that circle beside the name, and a click on it shows the colors it can have; the color can be changed later in its ⋯ menu in Settings > Profiles. With more than one profile, IGYO asks at start which one to open (Esc closes the question, and IGYO with it). Settings > Profiles can turn the question off; a profile made the default in its ⋯ menu then opens straight away (without a default, the question stays). A link from another program, or a profile named on the command line, never waits for the question. |
@@ -121,7 +121,7 @@ Default apps, where you choose it. Uninstalling takes IGYO off that list.
 | Languages | English, Spanish and Japanese; see Languages below. |
 | Claude | A Claude app on the same PC can read pages you allow, add bookmarks, and, where you also allow it, act in its own tabs; see The Claude bridge below. Off by default. |
 | Downloads | The engine's download panel (Ctrl+J). Folder: Settings > Downloads and screenshots. |
-| Developer tools | F12, Ctrl+Shift+I, or right-click > Inspect. They open docked under the page, one per tab; buttons on the drawer dock them to the right, pop them out into their own window, or close them. |
+| Developer tools | F12, Ctrl+Shift+I, or right-click > Inspect. They open docked under the page, one per tab; buttons on the drawer dock them to the right, pop them out into their own window, or close them. A click in the docked tools gives them the keyboard, so what you type goes into them (element.style, the Console) and not into the page. |
 | Ad block | Blocks requests to the ad servers in EasyList (bundled; Settings > Ad block > Update now). The page you open is never blocked. Element-hiding rules are not used. |
 | Picture in picture | Pops the page's video into a floating window; press again to bring it back. The tab stays awake while its video floats. |
 | Full-page screenshot | Ctrl+Shift+S saves the whole page as a PNG (Pictures\IGYO). |
@@ -246,6 +246,9 @@ protect you from are in [docs/claude-bridge.md](docs/claude-bridge.md).
 - Sites can be kept awake for good, for pages IGYO can't tell are busy (a chat that should ring, a recording):
   Settings > Memory saver > "Never put these sites to sleep", or the menu's Memory saver for the site on show. A
   site covers the names under it (example.com covers chat.example.com).
+- One tab can be kept awake whatever its site: right-click it > **Do not put to sleep** (a tick shows it is on).
+  It is then never put to sleep or unloaded, also when the window is minimized; marked while asleep, it wakes. The
+  mark stays with the tab when it is dragged to another window, and comes back with the tabs at the next start.
 - Settings > Memory saver changes both times (or sets them to Never) and shows the memory in use right now and the
   state of each tab, and why a tab in the background is kept awake.
 - All tabs and windows share one engine. Its extension support only runs when the extensions folder holds
@@ -376,6 +379,41 @@ data folder, and `IGYO.exe --selftest <report file>` runs the built-in checks in
   answers the page; files named `dev*` are never shipped).
 
 ## How it was tested
+
+**1.0.16.** A tab kept awake, and typing in the docked developer tools:
+
+- **Do not put to sleep**, in a tab's right-click menu: that tab is never put to sleep or unloaded, whatever its
+  site, also the tab on show of a minimized window. A tick shows it is on; marked while asleep, the tab wakes where
+  it is. The mark goes with the tab into another window, and is saved with the tabs (the places of the marked tabs
+  in each window), so it comes back at the next start. Settings > Memory saver names such a tab "kept awake", as
+  it does for the sites on its list.
+- **Typing in the docked developer tools.** A click in element.style opened it for typing, but the keys went to
+  the page. The docked tools are the engine's own window put inside IGYO's, and Windows gives the keyboard to such
+  a window only when the window takes it, which the engine's doesn't. Now a click in them gives them the keyboard
+  (also when IGYO was not the window in front, which brings it to the front and would give the keyboard back to the
+  page), and a click on the page or the address bar takes it back as before.
+
+Checked like this:
+
+- **Built-in checks.** `IGYO.exe --selftest` in the Debug build of 1.0.16: 297 passed, none failed (new: the
+  marked tabs are saved and read back with each window, and a window without any has none).
+- **Translations.** `node tools\lang.js`: 958 texts, Spanish and Japanese complete.
+- **A trial IGYO** (the Debug build on a data folder of its own, beside the installed one), with real clicks and
+  typing:
+  - Developer tools docked under a test page, on Elements: before the change, a click in element.style opened a
+    new line but `color: white` typed into it never showed, and Windows had the keyboard on the page's window.
+    After it, the same typing went in, with the engine's list of colors under it, and Enter made the page's text
+    white; with another IGYO window in front, a click straight into element.style and `margin: 3px` went in as
+    well. The page's own style attribute then held both. A click on the page gave the keyboard back to the page,
+    and typing after a click in the address bar went into the address bar.
+  - Do not put to sleep: the line in a tab's menu, with its tick after a click; with sleep after 1 minute and three
+    tabs, the unmarked tab in the background went to sleep and the marked one stayed awake; a sleeping tab marked
+    woke; closed and started again, the two marked tabs came back marked and the third did not.
+
+Not tested: installing this setup (it was built, not installed); the menu line in themes other than IGYO Dark and
+in Spanish and Japanese (only their text files were checked); a marked tab dragged into another window, the marked
+tab on show of a minimized window, and unloading after 30 minutes (each goes through the same tab, or the same
+check that kept the marked tab from sleeping, but was not tried).
 
 **1.0.15.** Survival, and IGYO Dark the default again:
 
