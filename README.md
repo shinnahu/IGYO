@@ -121,7 +121,7 @@ Default apps, where you choose it. Uninstalling takes IGYO off that list.
 | Languages | English, Spanish and Japanese; see Languages below. |
 | Claude | A Claude app on the same PC can read pages you allow, add bookmarks, and, where you also allow it, act in its own tabs; see The Claude bridge below. Off by default. |
 | Downloads | The engine's download panel (Ctrl+J). Folder: Settings > Downloads and screenshots. |
-| Developer tools | F12, Ctrl+Shift+I, or right-click > Inspect. They open docked under the page, one per tab; buttons on the drawer dock them to the right, pop them out into their own window, or close them. A click in the docked tools gives them the keyboard, so what you type goes into them (element.style, the Console) and not into the page. |
+| Developer tools | F12, Ctrl+Shift+I, or right-click > Inspect. They open docked under the page, one per tab; buttons on the drawer dock them to the right, pop them out into their own window, or close them. A click in the docked tools gives them the keyboard, so what you type after clicking in element.style goes there and not into the page. |
 | Ad block | Blocks requests to the ad servers in EasyList (bundled; Settings > Ad block > Update now). The page you open is never blocked. Element-hiding rules are not used. |
 | Picture in picture | Pops the page's video into a floating window; press again to bring it back. The tab stays awake while its video floats. |
 | Full-page screenshot | Ctrl+Shift+S saves the whole page as a PNG (Pictures\IGYO). |
